@@ -50,26 +50,6 @@
     return r.toFixed(3) + "%";
   }
 
-  // The blog header controls the theme of the entire page.
-  const pageRoot = document.documentElement;
-  const themeBtn = document.getElementById("themeToggle");
-  const THEME_KEY = "blog-theme";
-  function setTheme(theme) {
-    pageRoot.dataset.theme = theme;
-    const label = theme === "dark" ? "切换浅色模式" : "切换深色模式";
-    themeBtn.setAttribute("aria-label", label);
-    themeBtn.title = label;
-  }
-  try {
-    const savedTheme = localStorage.getItem(THEME_KEY);
-    if (savedTheme === "light" || savedTheme === "dark") setTheme(savedTheme);
-  } catch (_) {}
-  themeBtn.addEventListener("click", () => {
-    const theme = pageRoot.dataset.theme === "dark" ? "light" : "dark";
-    setTheme(theme);
-    try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
-  });
-
   // Decompress embedded gzip+base64 payload (works on GitHub Pages AND local file://!)
   async function loadPayload() {
     const b64 = window.__US_TAX_PAYLOAD_B64__;
@@ -632,7 +612,7 @@
     clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
     clone.setAttribute("width", "1950");
     clone.setAttribute("height", "1220");
-    const isDark = pageRoot.dataset.theme === "dark";
+    const isDark = document.documentElement.dataset.theme === "dark";
     const bgCol = isDark ? "#111827" : "#ffffff";
     const styleEl = document.createElementNS(SVG_NS, "style");
     styleEl.textContent = `

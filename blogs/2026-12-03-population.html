@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>美国各县市人口地图</title>
+  <meta name="description" content="交互式美国人口地图，查看美国人口普查局 2025 年县市人口估计、人口密度和五年人口变化。">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="2026-12-03-population.assets/map.css">
+  <link rel="stylesheet" href="2026-12-03.assets/blog.css?v=20261203-2">
+  <script src="2026-12-03.assets/blog.js" defer></script>
+  <script src="2026-12-03-population.assets/population-data.js" defer></script>
+  <script src="2026-12-03-population.assets/map.js" defer></script>
+</head>
+<body>
+  <header class="blog-topbar">
+    <a href="../index.html#content" class="back-btn"><i class="fas fa-arrow-left" aria-hidden="true"></i> 返回主页</a>
+    <details class="map-switcher">
+      <summary>
+        <span class="map-switcher-title">美国各县市人口地图</span>
+        <span class="map-switcher-arrow" aria-hidden="true"></span>
+      </summary>
+      <nav aria-label="切换地图">
+        <a href="2026-12-03.html">2026美国各县市消费税地图</a>
+      </nav>
+    </details>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换浅色模式" title="切换浅色模式">
+      <span class="theme-sun" aria-hidden="true">☀</span>
+      <span class="theme-moon" aria-hidden="true">☾</span>
+    </button>
+  </header>
+
+  <main class="app-container">
+    <header class="app-header">
+      <div>
+        <h1 class="app-title">美国各县市人口地图</h1>
+        <p class="app-subtitle">2025 年 7 月 1 日人口估计 · 3,144 个县级行政区 · 42 个重点地点</p>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="segmented" role="group" aria-label="人口指标">
+        <button class="metric-btn active" data-metric="population" type="button" aria-pressed="true">人口总数</button>
+        <button class="metric-btn" data-metric="density" type="button" aria-pressed="false">人口密度</button>
+        <button class="metric-btn" data-metric="change" type="button" aria-pressed="false">五年增减</button>
+      </div>
+      <div class="header-controls">
+        <button id="toggle-labels" class="btn" type="button" aria-pressed="true">隐藏城市标注</button>
+        <button id="export-view" class="btn" type="button">导出视图 PNG</button>
+        <button id="export-all" class="btn" type="button">导出全图 PNG</button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <label for="search-input" class="visually-hidden">搜索城市、县、州或地理代码</label>
+        <input id="search-input" class="search-input" type="search" autocomplete="off"
+               aria-controls="search-results" placeholder="搜索纽约、Los Angeles County、OR 或 FIPS">
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <div class="presets" aria-label="地图快速定位">
+        <button data-preset="us" class="preset-btn" type="button">全美</button>
+        <button data-preset="nyc" class="preset-btn" type="button">纽约都会区</button>
+        <button data-preset="ca" class="preset-btn" type="button">加州</button>
+        <button data-preset="chi" class="preset-btn" type="button">芝加哥</button>
+        <button data-preset="pnw" class="preset-btn" type="button">西北</button>
+        <button data-preset="south" class="preset-btn" type="button">南部</button>
+        <button data-preset="ne" class="preset-btn" type="button">东北</button>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <section class="card" aria-label="按县着色的人口地图">
+        <div id="map-viewport" class="map-viewport">
+          <svg id="us-map" viewBox="0 0 975 610" class="map-svg" role="img" aria-labelledby="map-title">
+            <title id="map-title">美国县级人口分布</title>
+            <g id="map-root">
+              <g id="counties-layer"></g>
+              <g id="states-layer"></g>
+              <g id="cities-layer"></g>
+            </g>
+          </svg>
+          <p id="loading-banner" class="loading-banner" role="status">正在加载县界与人口估计…</p>
+          <div class="zoom-controls">
+            <button id="zoom-in" class="zoom-btn" type="button" aria-label="放大" title="放大">+</button>
+            <button id="zoom-out" class="zoom-btn" type="button" aria-label="缩小" title="缩小">−</button>
+            <button id="zoom-reset" class="zoom-btn" type="button" aria-label="重置视图" title="重置视图">↺</button>
+          </div>
+          <div id="tooltip" class="tooltip" hidden></div>
+        </div>
+        <div class="legend-bar">
+          <div id="legend" class="legend-items"></div>
+          <span id="export-status" class="muted" role="status"></span>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="card detail-card" aria-label="地点详情" aria-live="polite">
+          <div class="detail-top">
+            <div>
+              <span id="detail-badge" class="badge"></span>
+              <h2 id="detail-title" class="detail-title">选择一个地点</h2>
+              <p id="detail-sub" class="detail-sub"></p>
+            </div>
+            <div class="detail-rate-wrap">
+              <div id="detail-value" class="detail-rate"></div>
+              <div id="detail-metric" class="detail-delta"></div>
+            </div>
+          </div>
+          <dl id="detail-numbers" class="detail-numbers"></dl>
+        </section>
+        <section class="card" aria-labelledby="ranking-title">
+          <div class="list-header">
+            <h2 id="ranking-title" class="list-title">重点地点人口榜</h2>
+            <select id="city-sort" class="sort-select" aria-label="排行榜排序">
+              <option value="desc">从高到低</option>
+              <option value="asc">从低到高</option>
+            </select>
+          </div>
+          <div id="city-list" class="city-list"></div>
+        </section>
+      </aside>
+    </div>
+
+    <section class="app-footer" aria-label="人口数据说明">
+      <p>覆盖美国 50 州及华盛顿特区。总数和密度按 2025 年 7 月 1 日估计，密度使用陆地面积。五年增减对比 2020 年与 2025 年 7 月 1 日的同版估计。</p>
+      <p>城市榜仅包括地图选取的 42 个地点，使用普查局定义的行政或统计边界。檀香山采用 Urban Honolulu CDP，纳什维尔采用合并市政府辖区的 balance 口径。阿拉斯加和夏威夷为不同尺度的插图。</p>
+      <nav class="data-links" aria-label="美国人口普查局数据来源">
+        <a href="https://www.census.gov/data/datasets/time-series/demo/popest/2020s-counties-total.html">县级人口估计</a>
+        <a href="https://www.census.gov/data/datasets/time-series/demo/popest/2020s-total-cities-and-towns.html">城市人口估计</a>
+        <a href="https://www.census.gov/geographies/mapping-files/2025/geo/carto-boundary-file.html">2025 年地图边界</a>
+        <a href="https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2025.html">地点坐标及陆地面积</a>
+      </nav>
+    </section>
+    <noscript>启用 JavaScript 后可浏览人口地图。</noscript>
+  </main>
+
+  <footer class="blog-footer">
+    <h2 class="footer-title">在其他地方找到我</h2>
+    <div class="social-links">
+      <a href="https://space.bilibili.com/453993985" target="_blank" rel="noopener" class="social-link">
+        <i class="fab fa-bilibili" aria-hidden="true"></i><span>Bilibili</span>
+      </a>
+      <a href="https://www.xiaohongshu.com/user/profile/616ede5e0000000002023e08" target="_blank" rel="noopener" class="social-link">
+        <i class="fas fa-book-open" aria-hidden="true"></i><span>小红书</span>
+      </a>
+      <a href="https://www.zhihu.com/people/hao-zi-marconi" target="_blank" rel="noopener" class="social-link">
+        <i class="fab fa-zhihu" aria-hidden="true"></i><span>知乎</span>
+      </a>
+      <a href="https://github.com/marconik" target="_blank" rel="noopener" class="social-link">
+        <i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span>
+      </a>
+    </div>
+    <p class="footer-copy">&copy; 2026 Marconi. All rights reserved.</p>
+  </footer>
+</body>
+</html>

@@ -2,8 +2,8 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, max-content) minmax(0, 1fr);
   align-items: center;
   height: 52px;
   padding: 0 24px;
@@ -13,16 +13,91 @@
 
 .back-btn {
   display: inline-flex;
+  justify-self: start;
   align-items: center;
   gap: 8px;
   font-size: .9rem;
   font-weight: 500;
   text-decoration: none;
   color: var(--muted);
+  white-space: nowrap;
+}
+
+.map-switcher {
+  position: relative;
+  justify-self: center;
+  max-width: min(57vw, 30rem);
+}
+
+.map-switcher summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  list-style: none;
+  font-size: clamp(.72rem, 3.25vw, .95rem);
+  font-weight: 600;
+}
+
+.map-switcher summary::-webkit-details-marker {
+  display: none;
+}
+
+.map-switcher-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.map-switcher-arrow {
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  flex: none;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.map-switcher[open] .map-switcher-arrow {
+  margin-top: 3px;
+  transform: rotate(225deg);
+}
+
+.map-switcher nav {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  width: max-content;
+  min-width: 100%;
+  max-width: calc(100vw - 32px);
+  transform: translateX(-50%);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--card);
+  box-shadow: var(--shadow-lg);
+}
+
+.map-switcher nav a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: var(--fg);
+  font-size: .9rem;
+  text-decoration: none;
+}
+
+.map-switcher summary:hover,
+.map-switcher nav a:hover {
+  background: var(--accent);
 }
 
 .theme-toggle {
   display: inline-grid;
+  justify-self: end;
   place-items: center;
   width: 36px;
   height: 36px;
@@ -47,7 +122,9 @@ html[data-theme="light"] .theme-sun {
   color: var(--fg);
 }
 
-.theme-toggle:focus-visible {
+.theme-toggle:focus-visible,
+.map-switcher summary:focus-visible,
+.map-switcher nav a:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
@@ -117,6 +194,11 @@ html[data-theme="dark"] .post-status {
 @media (max-width: 768px) {
   .blog-topbar {
     padding: 0 18px;
+  }
+
+  .back-btn {
+    gap: 5px;
+    font-size: .8rem;
   }
 
   .blog-footer {

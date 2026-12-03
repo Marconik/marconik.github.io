@@ -8,11 +8,20 @@
   <link rel="icon" type="image/svg+xml" href="2026-12-03.assets/favicon.svg" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="2026-12-03.assets/map.css" />
-  <link rel="stylesheet" href="2026-12-03.assets/blog.css" />
+  <link rel="stylesheet" href="2026-12-03.assets/blog.css?v=20261203-2" />
 </head>
 <body>
   <header class="blog-topbar">
     <a href="../index.html#content" class="back-btn"><i class="fas fa-arrow-left" aria-hidden="true"></i> 返回主页</a>
+    <details class="map-switcher">
+      <summary>
+        <span class="map-switcher-title">2026美国各县市消费税地图</span>
+        <span class="map-switcher-arrow" aria-hidden="true"></span>
+      </summary>
+      <nav aria-label="切换地图">
+        <a href="2026-12-03-population.html">美国各县市人口地图</a>
+      </nav>
+    </details>
     <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换浅色模式" title="切换浅色模式">
       <span class="theme-sun" aria-hidden="true">☀</span>
       <span class="theme-moon" aria-hidden="true">☾</span>
@@ -174,7 +183,8 @@
     <p class="footer-copy">&copy; 2026 Marconi. All rights reserved.</p>
   </footer>
 
+  <script src="2026-12-03.assets/blog.js"></script>
   <script src="2026-12-03.assets/us-tax-2026.js"></script>
-  <script src="2026-12-03.assets/map.js"></script>
+  <script src="2026-12-03.assets/map.js?v=20261203-2"></script>
 </body>
 </html>
