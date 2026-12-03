@@ -53,7 +53,7 @@
                 </div>
                 <!-- 学习经历（博客列表） -->
                 <div class="tab-pane" id="education">
-                    <div class="blog-list" id="blogList"></div>
+                    <div class="blog-list" id="blogList" data-blog-source="data/blogs.txt" data-blog-icon="fa-graduation-cap"></div>
                 </div>
                 <!-- 科研实习 -->
                 <div class="tab-pane" id="research">
@@ -64,10 +64,7 @@
                 </div>
                 <!-- 生活娱乐 -->
                 <div class="tab-pane" id="life">
-                    <div class="placeholder-content">
-                        <i class="fas fa-gamepad placeholder-icon"></i>
-                        <p>生活娱乐内容即将更新，敬请期待...</p>
-                    </div>
+                    <div class="blog-list" id="lifeBlogList" data-blog-source="data/life-blogs.txt" data-blog-icon="fa-gamepad"></div>
                 </div>
             </div>
         </div>
@@ -104,6 +101,6 @@
         <i class="fas fa-sun"></i>
     </button>
 
-    <script src="js/main.js?v=20261106-1"></script>
+    <script src="js/main.js?v=20261203-1"></script>
 </body>
 </html>

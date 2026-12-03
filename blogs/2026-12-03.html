@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026美国各县市消费税地图</title>
+  <meta name="description" content="2026年美国全境3,142个县及42座重点城市综合消费税交互地图，支持缩放漫游、中英文搜索、县内税率区间对比与PNG导出。" />
+  <link rel="icon" type="image/svg+xml" href="2026-12-03.assets/favicon.svg" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="2026-12-03.assets/map.css" />
+  <link rel="stylesheet" href="2026-12-03.assets/blog.css" />
+</head>
+<body>
+  <header class="blog-topbar">
+    <a href="../index.html#content" class="back-btn"><i class="fas fa-arrow-left" aria-hidden="true"></i> 返回主页</a>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换浅色模式" title="切换浅色模式">
+      <span class="theme-sun" aria-hidden="true">☀</span>
+      <span class="theme-moon" aria-hidden="true">☾</span>
+    </button>
+  </header>
+
+  <main class="app-container">
+    <header class="app-header">
+      <div>
+        <h1 class="app-title">2026美国各县市消费税地图</h1>
+        <p class="app-meta">
+          <time datetime="2026-12-03">2026-12-03</time>
+          <span class="post-status">已完成</span>
+        </p>
+        <p class="app-subtitle">
+          覆盖全美 3,142 个县（County/Parish/Borough）与 42 座重点城市 · 滚轮缩放、拖拽漫游、点击任意县/城查看明细
+        </p>
+      </div>
+      <div class="header-controls">
+        <div class="segmented" role="group" aria-label="税率口径切换">
+          <button data-metric="r" class="metric-btn active">县综合均率</button>
+          <button data-metric="hi" class="metric-btn">县内最高(城峰)</button>
+          <button data-metric="lo" class="metric-btn">县内最低</button>
+        </div>
+        <button id="toggle-labels" class="btn">隐藏城市标注</button>
+        <button id="export-png" class="btn">导出视图 PNG</button>
+        <a href="2026-12-03.assets/us_sales_tax_map_2026.png" download="us_sales_tax_map_2026.png" class="btn">高清全图 PNG</a>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="search-wrap">
+        <input
+          id="search-input"
+          class="search-input"
+          type="text"
+          autocomplete="off"
+          placeholder="搜索城市或县名（如 纽约、Los Angeles、Cook、King、OR）..."
+        />
+        <div id="search-results" class="search-results hidden"></div>
+      </div>
+
+      <div class="presets">
+        <span class="presets-label">快速聚焦:</span>
+        <button data-preset="us" class="preset-btn">全美</button>
+        <button data-preset="nyc" class="preset-btn">纽约都会区</button>
+        <button data-preset="ca" class="preset-btn">加州/湾区/南加</button>
+        <button data-preset="chi" class="preset-btn">芝加哥/五大湖</button>
+        <button data-preset="pnw" class="preset-btn">西雅图/俄勒冈</button>
+        <button data-preset="south" class="preset-btn">南部高税带</button>
+        <button data-preset="ne" class="preset-btn">东北免税/低税区</button>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <section class="card">
+        <div id="map-viewport" class="map-viewport">
+          <div id="loading-banner" class="loading-banner">
+            正在解析全美 3,142 个县级地理边界与 2026 税率数据...
+          </div>
+          <svg id="us-map" viewBox="0 0 975 610" class="map-svg">
+            <g id="map-root">
+              <g id="counties-layer"></g>
+              <g id="states-layer"></g>
+              <g id="cities-layer"></g>
+            </g>
+          </svg>
+
+          <div class="zoom-controls">
+            <button id="zoom-in" class="zoom-btn" title="放大">+</button>
+            <button id="zoom-out" class="zoom-btn" title="缩小">−</button>
+            <button id="zoom-reset" class="zoom-btn" title="重置视图">↺</button>
+          </div>
+
+          <div id="tooltip" class="tooltip hidden"></div>
+        </div>
+
+        <div class="legend-bar">
+          <div class="legend-items">
+            <span class="muted" style="font-weight:600">综合税率:</span>
+            <span class="legend-item"><span class="swatch" style="background:#14b8a6"></span>0% 免税</span>
+            <span class="legend-item"><span class="swatch" style="background:#a7f3d0"></span>0.1–4%</span>
+            <span class="legend-item"><span class="swatch" style="background:#fef9c3"></span>4–5%</span>
+            <span class="legend-item"><span class="swatch" style="background:#fde047"></span>5–6%</span>
+            <span class="legend-item"><span class="swatch" style="background:#fbbf24"></span>6–7%</span>
+            <span class="legend-item"><span class="swatch" style="background:#fb923c"></span>7–8%</span>
+            <span class="legend-item"><span class="swatch" style="background:#ef4444"></span>8–9%</span>
+            <span class="legend-item"><span class="swatch" style="background:#b91c1c"></span>9–10%</span>
+            <span class="legend-item"><span class="swatch" style="background:#7f1d1d"></span>10%+</span>
+          </div>
+          <span class="muted tabular">全美县均率中位数: <strong style="color:var(--fg)">7.00%</strong></span>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div id="detail-card" class="card detail-card">
+          <div class="detail-top">
+            <div>
+              <span id="detail-badge" class="badge">重点城市</span>
+              <h2 id="detail-title" class="detail-title">纽约市 · New York City</h2>
+              <p id="detail-sub" class="detail-sub">New York (NY) · FIPS 36061</p>
+            </div>
+            <div class="detail-rate-wrap">
+              <div id="detail-rate" class="detail-rate">8.875%</div>
+              <div id="detail-delta" class="detail-delta">高于全美县均率中位数 +1.88%</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="gauge-track">
+              <div id="detail-bar" class="gauge-bar" style="width: 74%; background: #ef4444;"></div>
+            </div>
+            <div class="gauge-scale">
+              <span>0%</span>
+              <span id="detail-range">县内邮编区间: 8.875% – 8.875%</span>
+              <span id="gauge-max">12%</span>
+            </div>
+          </div>
+
+          <p id="detail-note" class="detail-note">
+            4% 州税 + 4.5% 纽约市税 + 0.375% MTA交通税。纽约五大行政区均执行统一 8.875% 综合消费税。
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="list-header">
+            <h3 class="list-title">重点城市税率榜（点击定位）</h3>
+            <select id="city-sort" class="sort-select" aria-label="排序方式">
+              <option value="desc">从高到低</option>
+              <option value="asc">从低到高</option>
+            </select>
+          </div>
+          <div id="city-list" class="city-list"></div>
+        </div>
+      </aside>
+    </div>
+
+    <p class="app-footer">
+      数据说明：县级底图基于 US Census 2020 县界（3,142 县）与 Avalara 全美邮编税率表按面积加权汇总，并结合 Tax Foundation 2026 报告与各州/市税务局 2025–2026 最新调整校准（含路易斯安那州 5% 州税、华盛顿特区 7%、洛杉矶 10.25%、芝加哥 10.50%、西雅图 10.55%、纽约市 8.875% 等）。部分州对生鲜食品、非处方药或特定金额以下服饰（如纽约市 $110 以下服装）提供免税或优惠税率。
+    </p>
+  </main>
+
+  <footer class="blog-footer">
+    <h2 class="footer-title">在其他地方找到我</h2>
+    <div class="social-links">
+      <a href="https://space.bilibili.com/453993985" target="_blank" rel="noopener" class="social-link">
+        <i class="fab fa-bilibili" aria-hidden="true"></i><span>Bilibili</span>
+      </a>
+      <a href="https://www.xiaohongshu.com/user/profile/616ede5e0000000002023e08" target="_blank" rel="noopener" class="social-link">
+        <i class="fas fa-book-open" aria-hidden="true"></i><span>小红书</span>
+      </a>
+      <a href="https://www.zhihu.com/people/hao-zi-marconi" target="_blank" rel="noopener" class="social-link">
+        <i class="fab fa-zhihu" aria-hidden="true"></i><span>知乎</span>
+      </a>
+      <a href="https://github.com/marconik" target="_blank" rel="noopener" class="social-link">
+        <i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span>
+      </a>
+    </div>
+    <p class="footer-copy">&copy; 2026 Marconi. All rights reserved.</p>
+  </footer>
+
+  <script src="2026-12-03.assets/us-tax-2026.js"></script>
+  <script src="2026-12-03.assets/map.js"></script>
+</body>
+</html>

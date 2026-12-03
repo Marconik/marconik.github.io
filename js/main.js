@@ -39,14 +39,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
     // ========== 从 txt 文件加载博客列表 ==========
-    fetch('data/blogs.txt', { cache: 'no-store' })
-        .then(response => {
-            if (!response.ok) throw new Error('无法加载 blogs.txt');
-            return response.text();
-        })
-        .then(text => {
-            const blogListEl = document.getElementById('blogList');
-            if (!blogListEl) return;
+    document.querySelectorAll('[data-blog-source]').forEach(loadBlogList);
+
+    async function loadBlogList(blogListEl) {
+        const { blogSource, blogIcon } = blogListEl.dataset;
+        try {
+            const response = await fetch(blogSource, { cache: 'no-store' });
+            if (!response.ok) throw new Error(`无法加载 ${blogSource}`);
+            const text = await response.text();
 
             // 解析每一行：日期 | 标题 | 状态
             const lines = text.trim().split('\n').filter(line => line.trim() !== '');
@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (blogs.length === 0) {
                 blogListEl.innerHTML = `
                     <div class="placeholder-content">
-                        <i class="fas fa-graduation-cap placeholder-icon"></i>
+                        <i class="fas ${blogIcon} placeholder-icon"></i>
                         <p>暂无博客，敬请期待...</p>
                     </div>`;
                 return;
@@ -120,18 +120,15 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             blogListEl.innerHTML = html;
-        })
-        .catch(err => {
+        } catch (err) {
             console.warn('博客列表加载失败：', err);
-            const blogListEl = document.getElementById('blogList');
-            if (blogListEl) {
-                blogListEl.innerHTML = `
-                    <div class="placeholder-content">
-                        <i class="fas fa-graduation-cap placeholder-icon"></i>
-                        <p>博客列表加载失败，请稍后重试...</p>
-                    </div>`;
-            }
-        });
+            blogListEl.innerHTML = `
+                <div class="placeholder-content">
+                    <i class="fas ${blogIcon} placeholder-icon"></i>
+                    <p>博客列表加载失败，请稍后重试...</p>
+                </div>`;
+        }
+    }
 
     // 简单的 HTML 转义，防止 XSS
     function escapeHtml(str) {
