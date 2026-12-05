@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!response.ok) throw new Error(`无法加载 ${blogSource}`);
             const text = await response.text();
 
-            // 解析每一行：日期 | 标题 | 状态
+            // 解析每一行：日期 | 标题 | 状态 | 可选的站内路径
             const lines = text.trim().split('\n').filter(line => line.trim() !== '');
             const blogs = [];
 
@@ -58,7 +58,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     blogs.push({
                         date: parts[0],       // YYYY-MM-DD
                         title: parts[1],
-                        status: parts[2]      // 编写中 / 已完成 / 已下线
+                        status: parts[2],     // 编写中 / 已完成 / 已下线
+                        path: parts[3]
                     });
                 }
             });
@@ -100,14 +101,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 monthBlogs.forEach((blog, index) => {
                     const num = index + 1;
-                    const dateForLink = blog.date; // YYYY-MM-DD
+                    const link = blog.path ? `./${blog.path}` : `blogs/${blog.date}.html`;
+                    const href = escapeHtml(link).replace(/"/g, '&quot;');
                     const statusClass = statusClassMap[blog.status] || 'status-writing';
 
                     html += `
                         <div class="blog-item">
                             <div class="blog-item-left">
                                 <span class="blog-number">${num}.</span>
-                                <a href="blogs/${dateForLink}.html" class="blog-title">${escapeHtml(blog.title)}</a>
+                                <a href="${href}" class="blog-title">${escapeHtml(blog.title)}</a>
                             </div>
                             <div class="blog-item-right">
                                 <span class="blog-date">${blog.date}</span>
