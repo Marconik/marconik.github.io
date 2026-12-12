@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>索尼 Picture Profile 配置参考 · Marconi</title>
+  <meta name="description" content="适用于索尼 α7R IV 的胶片模拟配方对照表。按名称、色彩或场景筛选，逐项对照图片配置文件、六色色彩浓度、细节和白平衡设置。">
+  <link rel="icon" href="data:,">
+  <style>
+:root {
+  color-scheme:light;
+  --bg:#f7f7f5; --paper:#fff; --text:#232421; --muted:#737670; --faint:#989b95;
+  --line:#e6e6e2; --edge:#dedfdb; --side:#fbfbf9; --band:#f4f4f1; --hover:#fffaf3;
+  --accent:#e96029; --active:#b54110; --tint:#fff1e8;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft Yahei",sans-serif;
+}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --bg:#161715; --paper:#21221f; --text:#f0f0e9; --muted:#b0b2a9; --faint:#92958d;
+  --line:#353732; --edge:#41423d; --side:#252622; --band:#30312c; --hover:#322c25;
+  --accent:#ff884f; --active:#ffab76; --tint:#462b21;
+}
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body,h1,h2,h3,p { margin:0 }
+body { background:var(--bg); color:var(--text); display:flex; flex-direction:column; height:100vh; height:100dvh }
+.blog-topbar { display:grid; grid-template-columns:1fr auto 1fr; padding:0 24px; flex:none; height:52px; background:var(--paper); border-bottom:1px solid var(--edge) }
+.blog-topbar h1 { font-size:16px; font-weight:600 }
+.blog-topbar a { display:inline-flex; align-items:center; gap:6px; color:var(--muted); text-decoration:none; justify-self:start }
+.blog-topbar a:hover { color:var(--accent) }
+.blog-topbar button { justify-self:end }
+.tools time { font:13px var(--mono) }
+.writing { font-size:12px; padding:2px 10px; border-radius:20px; border:1px solid #ffc10755; background:#ffc1071f; color:#8a5800; white-space:nowrap }
+[data-theme=dark] .writing { color:#ffc107 }
+main { margin:0 auto; width:100%; min-height:0; max-width:1780px; flex:1; display:flex; flex-direction:column; padding:0 clamp(24px,4vw,78px) 24px }
+button, input, select { background:none; font:inherit; color:inherit; padding:0; border:0; min-width:0 }
+button,select,summary { cursor:pointer }
+button { display:inline-flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap }
+button:disabled { cursor:default; opacity:.35 }
+svg { width:18px; height:18px; flex:none }
+a,.reset { color:var(--active); text-underline-offset:3px }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+header,.heading,.tools,.controls,.filters,.field,.nav,.dialog-title,.links { display:flex; align-items:center }
+header,.dialog-title { justify-content:space-between }
+main>header { padding:22px 0 18px }
+.logo { stroke:var(--bg); stroke-width:1.5; stroke-linejoin:round; color:var(--accent); width:36px; height:36px; margin-right:12px }
+.page-title { font-size:28px; letter-spacing:-.03em; line-height:1.35; font-weight:720 }
+.camera { color:var(--muted); font-size:14px; font-weight:600; margin-left:18px; padding-left:18px; border-left:1px solid var(--edge); letter-spacing:.045em }
+.tools { gap:19px; color:var(--muted) }
+.tools button { height:36px; font-weight:500 }
+#theme { border:1px solid var(--edge); background:var(--paper); width:36px; border-radius:50%; color:var(--text) }
+.controls { flex-wrap:wrap; gap:12px; margin-bottom:20px }
+.filters { gap:12px }
+.field,.arrow { border:1px solid var(--edge); border-radius:10px; background:var(--paper); height:44px; box-shadow:0 1px 2px #16171404 }
+.field { padding:0 15px; gap:9px; position:relative; font-weight:500 }
+.field svg { color:var(--muted) }
+.search { flex:1; min-width:220px; max-width:480px; gap:11px }
+.search input { flex:1; height:100%; outline:none; font-weight:400 }
+input::placeholder { color:var(--faint) }
+kbd { color:var(--muted); background:var(--side); border:1px solid var(--line); border-radius:5px; font:12px/20px var(--mono); text-align:center; width:21px }
+.field:focus-within { border-color:var(--accent); box-shadow:0 0 0 3px var(--tint) }
+label.field { padding:0 }
+label svg { position:absolute; left:14px; pointer-events:none }
+label svg:last-child { width:15px; left:auto; right:12px }
+select { appearance:none; width:100%; height:100%; padding:0 36px 0 41px; outline:none; border-radius:inherit; background:var(--paper) }
+.nav { margin-left:auto; gap:8px }
+#count { color:var(--muted); font-size:13px; margin:0 9px; white-space:nowrap }
+#count strong { color:var(--text); font:600 15px var(--mono) }
+.arrow { width:36px; height:36px; border-radius:9px }
+.arrow svg { width:20px; height:20px }
+#saved[aria-pressed=true] { background:var(--tint); border-color:var(--accent); color:var(--active) }
+#saved[aria-pressed=true] svg,.star[aria-pressed=true] svg { color:var(--accent); fill:currentColor }
+#viewport { flex:1; min-height:0; background:var(--paper); border:1px solid var(--edge); border-radius:16px; overflow:auto; scrollbar-width:thin; scrollbar-color:var(--edge) transparent; box-shadow:0 2px 5px #18181204; overscroll-behavior:contain }
+table { table-layout:fixed; border-collapse:separate; border-spacing:0; text-align:center; font-variant-numeric:tabular-nums }
+.label-col { width:var(--label) }
+td,th { padding:10px 8px; background:var(--paper); border-bottom:1px solid var(--line); border-right:1px solid var(--line); height:49px; overflow-wrap:anywhere }
+tr>:last-child { border-right:none }
+th { font-weight:600 }
+tr:not(.group)>th:first-child { position:sticky; left:0; z-index:2; text-align:left; padding-left:23px; background:var(--side); box-shadow:2px 0 2px #18181003 }
+th span { font-size:12px; font-weight:400; color:var(--muted); margin-left:8px }
+tbody tr:not(.group) th span { display:block; margin:1px 0 0; font-size:11.5px; line-height:1.25 }
+tbody tr:not(.group) th { padding-top:8px; padding-bottom:8px }
+tbody tr:not(.look,.scenes,.note) td { font-weight:500; font-size:15px }
+.art>* { position:relative; height:143px; border-bottom:0; padding:21px 0 4px }
+.art th:first-child { vertical-align:bottom; color:var(--muted); padding-bottom:8px }
+.art th svg { width:24px; height:24px }
+.roll { display:block; margin:auto; height:118px; width:auto }
+.star { position:absolute; right:9px; top:9px; height:32px; width:32px; color:var(--faint); border-radius:50% }
+.star svg { width:19px; height:19px }
+.trial { position:absolute; left:10px; top:15px }
+.names th { position:sticky; top:0; z-index:3; padding:10px 5px 16px; font-size:17px; letter-spacing:-.02em; font-weight:650; box-shadow:0 2px 2px #16161303 }
+.names th:first-child { z-index:4!important; font-size:15px; letter-spacing:0 }
+.names th span { display:block; margin:2px 0 0 }
+.look td { height:86px; color:var(--text); font-size:14px }
+.swatches { display:flex; gap:3px; justify-content:center; margin:0 auto 9px }
+.swatches b { height:14px; width:24px; border-radius:4px; box-shadow:inset 0 0 0 1px #00000005 }
+.scenes td { height:63px; padding-inline:1px }
+.chip { display:inline-block; color:var(--text); padding:4px 10px; font-size:12px; border-radius:6px; background:var(--band); margin:2px 3px }
+.group th { padding:0; text-align:left; background:var(--band); height:auto }
+.group button { position:sticky; left:0; width:var(--view); height:46px; padding:0 22px; gap:10px; font-weight:650; justify-content:flex-start }
+.group button svg:first-child { color:var(--accent); width:19px; height:19px }
+.group span { margin:0; font-size:13px; font-weight:500 }
+.group svg:last-child { margin-left:auto; color:var(--muted) }
+.group button[aria-expanded=false] svg:last-child { transform:rotate(-90deg) }
+.note td { font-size:13px; line-height:1.7; padding:14px 18px; text-align:left; vertical-align:top; color:var(--muted) }
+small { font-weight:500; font-size:11px; color:var(--active); background:var(--tint); border-radius:4px; padding:2px 5px; white-space:nowrap }
+#empty { display:grid; justify-items:center; align-content:center; height:100%; gap:10px; color:var(--muted); text-align:center }
+#empty>svg { width:30px; height:30px; margin-bottom:6px }
+#empty strong { color:var(--text); font-size:18px }
+#empty button { margin-top:10px }
+dialog { width:min(540px,93vw); max-height:85dvh; padding:0; border:1px solid var(--edge); border-radius:18px; background:var(--paper); color:var(--text) }
+dialog::backdrop { background:#10130866; backdrop-filter:blur(3px) }
+.dialog-title { position:sticky; top:0; background:var(--paper); padding:18px 24px; border-bottom:1px solid var(--line) }
+.dialog-title h2 { font-size:20px }
+#close { width:30px; height:30px; border-radius:50%; background:var(--band) }
+article { padding:0 24px 26px }
+h3,details,.links { margin-top:22px }
+h3 { font-size:16px }
+article p { margin-top:8px; color:var(--muted); line-height:1.8 }
+.links { gap:15px; flex-wrap:wrap; font-size:13px }
+@media (hover:hover) {
+  .field:hover,.arrow:enabled:hover,#theme:hover { border-color:var(--faint) }
+  .star:hover,.tools button:hover,.group button:hover { color:var(--accent) }
+  .star:hover { background:var(--tint) }
+  tbody tr:hover td { background:var(--hover) }
+}
+@media(max-width:1080px) {
+  .filters,.controls { gap:8px }
+  .search { min-width:180px }
+  .field:not(label) { padding-inline:12px }
+  .nav { gap:5px }
+  #count { margin-inline:4px }
+}
+@media(max-width:940px) {
+  .search { max-width:none; flex-basis:100%; order:-1 }
+  .controls { margin-bottom:14px }
+  header { padding:20px 0 }
+  tr:not(.group)>th:first-child,.group button { padding-left:16px }
+}
+@media(max-width:720px) {
+  main { padding:0 12px 12px }
+  .logo { width:27px; height:27px; margin-right:7px }
+  .page-title { font-size:21px }
+  .camera { margin-left:10px; padding-left:10px; font-size:11px }
+  .tools { gap:9px }
+  .tools button span,.blog-topbar a span,kbd,.filters label svg:first-child { display:none }
+  .search { flex-basis:auto; min-width:0; padding-right:5px }
+  .nav { order:-1 }
+  .filters { width:100% }
+  .filters>* { flex:1; min-width:0 }
+  .field { height:39px; font-size:13px; gap:6px; border-radius:8px }
+  .filters select { text-align:center; padding:0 23px 0 6px }
+  label svg:last-child { right:7px }
+  .arrow,#theme { width:31px; height:31px }
+  .arrow { border-radius:7px }
+  .nav .reset { font-size:12px }
+  #count,#count strong { font-size:12px }
+  #viewport { border-radius:12px }
+  .art>* { height:111px; padding:15px 0 0 }
+  .roll { height:96px }
+  .star { right:4px; top:4px }
+  .names th { font-size:15px; padding-bottom:12px }
+  .names th:first-child { font-size:14px }
+  .names th span,tbody tr:not(.group) th span { font-size:10px }
+  tr:not(.group)>th:first-child,.group button { padding-left:11px }
+  .group button { height:40px; gap:6px; padding-right:10px }
+  .group button span { font-size:12px }
+  td,th,.look td { font-size:13px }
+  .look td { height:75px }
+  .scenes td { height:54px }
+  .chip { padding:3px 8px }
+}
+@media(max-width:420px) {
+  .camera { border:0; padding:0; margin-left:8px; font-size:10px; letter-spacing:0 }
+  #count { margin:0 2px }
+  .nav:has(.reset:not([hidden])) .arrow { display:none }
+  .search input { font-size:12px }
+  .field:not(label) { padding-inline:8px }
+  .search { gap:5px }
+}
+@media(max-width:360px) {
+  .camera,.nav .arrow { display:none }
+}
+@media(max-height:540px) {
+  header { padding:5px 0 }
+  .page-title { font-size:18px }
+  .logo { width:24px; height:24px }
+  .controls { margin-bottom:6px }
+  .field { height:32px }
+  .names th { padding-block:5px }
+  main { padding-bottom:5px }
+}
+@media(max-width:720px) {
+  .blog-topbar { height:46px; padding:0 12px }
+  .blog-topbar h1 { font-size:clamp(12px,3.6vw,15px) }
+  .blog-topbar a { width:32px; height:32px }
+  main>header { padding:12px 0; display:grid; grid-template-columns:1fr auto; row-gap:5px }
+  .tools { display:contents }
+  .tools time { grid-column:1; grid-row:2; justify-self:start; font-size:12px }
+  .writing { grid-column:1; grid-row:2; justify-self:start; margin-left:85px; font-size:11px; padding:1px 8px }
+  #guideButton { grid-column:2; grid-row:1/3; width:34px }
+}
+@media(max-height:540px) {
+  .blog-topbar { height:38px }
+  main>header { padding:4px 0 }
+}
+</style>
+</head>
+<body>
+  <header class="blog-topbar">
+    <a href="../index.html#content" aria-label="返回主页"><i data-icon="left"></i><span>返回主页</span></a>
+    <h1>索尼 Picture Profile 配置参考</h1>
+    <button id="theme" aria-label="切换深色模式"></button>
+  </header>
+  <main>
+    <header>
+      <div class="heading">
+        <svg class="logo" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">
+          <path id="blade" d="M22.76 2.21 A18 18 0 0 1 36.78 13.5 H16.25Z"/>
+          <use href="#blade" transform="rotate(60 20 20)"/><use href="#blade" transform="rotate(120 20 20)"/>
+          <use href="#blade" transform="rotate(180 20 20)"/><use href="#blade" transform="rotate(240 20 20)"/>
+          <use href="#blade" transform="rotate(300 20 20)"/>
+        </svg>
+        <h2 class="page-title">胶片模拟配方</h2>
+        <span class="camera">SONY α7R IV</span>
+      </div>
+      <div class="tools">
+        <time datetime="2026-12-11">2026-12-11</time>
+        <span class="writing">编写中</span>
+        <button id="guideButton" aria-label="设置指南"><i data-icon="book"></i><span>设置指南</span></button>
+      </div>
+    </header>
+    <section class="controls" aria-label="筛选胶片">
+      <div class="search field">
+        <i data-icon="search"></i>
+        <input aria-label="搜索名称、色彩或场景" placeholder="搜索名称、色彩或场景" id="query" autocomplete="off">
+        <kbd>/</kbd>
+        <button id="clear" hidden aria-label="清空搜索"><i data-icon="x"></i></button>
+      </div>
+      <div class="filters">
+        <label class="field"><i data-icon="palette"></i><select id="color" aria-label="色彩风格"><option value="">全部色彩</option></select><i data-icon="down"></i></label>
+        <label class="field"><i data-icon="scene"></i><select id="scene" aria-label="应用场景"><option value="">全部场景</option></select><i data-icon="down"></i></label>
+        <button class="field" id="saved" aria-pressed="false"><i data-icon="star"></i>只看收藏</button>
+      </div>
+      <div class="nav">
+        <button class="reset" hidden>重置</button>
+        <span id="count" role="status"></span>
+        <button id="prev" class="arrow" aria-label="向左滚动"><i data-icon="left"></i></button>
+        <button id="next" class="arrow" aria-label="向右滚动"><i data-icon="right"></i></button>
+      </div>
+    </section>
+    <div id="viewport" role="region" aria-label="胶片配方对照表，可上下左右滚动" tabindex="0">
+      <table aria-label="Sony α7R IV 胶片模拟参数"></table>
+      <div id="empty" hidden>
+        <i data-icon="search"></i><strong></strong><p></p><button class="reset field">显示全部配方</button>
+      </div>
+    </div>
+  </main>
+  <dialog aria-labelledby="guideTitle" id="guide">
+    <div class="dialog-title"><h2 id="guideTitle">α7R IV 设置指南</h2><button id="close" aria-label="关闭指南" autofocus><i data-icon="x"></i></button></div>
+    <article>
+      <h3>01　写入图片配置文件</h3>
+      <p>MENU → 拍摄设置 1 → 图片配置文件。选一个可覆盖的 PP1–PP10 槽位，按控制拨轮右侧进入编辑。先选伽玛，再依次录入各项。改动前记下旧设置，照片和视频共用这些槽位。</p>
+      <p>建议先用 RAW + JPEG 试拍，查看 JPEG 判断直出效果。RAW 显影不会保留全部 PP 调整。切换配方时记得另调白平衡。</p>
+      <h3>02　单独调整白平衡</h3>
+      <p>MENU → 拍摄设置 1 → 白平衡模式。选「色温/滤光片」，转动后转盘设置 K 值。若表中为 AWB，改选「自动」。白优先还需将「AWB 优先级设置」调为「白」。</p>
+      <p>按控制拨轮右侧进入微调，从中心沿两轴设置。A 为琥珀，B 为蓝，G 为绿，M 为品红。例如 Gold 200 设为 8000 K，再调至 B3、M1.75。以屏幕读数为准。</p>
+      <h3>03　读表和对比</h3>
+      <p>点击星标在此浏览器收藏配方，选择「只看收藏」并排比较。左右按钮逐列移动，点击分组标题可收起参数。色条仅示意风格，不能代替实拍。</p>
+      <p>本表里选自动膝点的配方都使用 Still、Cine 或 HLG 伽玛，机身此时禁用膝点，最大点、灵敏度、点和斜率都不用填。细节选自动时也无需调整手动子项。</p>
+      <p>「建议」表示原表没有给值时的试拍起点。「—」表示当前模式无需设置。标有「试调」的两款为本站自拟参数。机型差异与疑点见表尾的来源和备注。</p>
+      <details><summary>Reggie’s Portra 400 的 V1 与 V2</summary>
+        <p>α7R IV 没有 S-Cinetone，表中列出 V2。若在支持的机型还原 V1，沿用 V2 其他设置，只改下列项目。</p>
+        <p>膝点 90%、斜率 +3，色彩模式 S-Cinetone，饱和度 −3，色彩相位 +2，色彩浓度 C +5、Y +1，白平衡偏移 A2、G0.5。</p>
+      </details>
+      <div class="links">
+        <a target="_blank" rel="noopener" href="https://helpguide.sony.net/ilc/1930/v1/zh-cn/contents/TP0002722604.html">索尼图片配置文件 ↗</a>
+        <a target="_blank" rel="noopener" href="https://helpguide.sony.net/ilc/1930/v1/zh-cn/contents/TP0002722689.html">索尼白平衡指南 ↗</a>
+      </div>
+    </article>
+  </dialog>
+
+<!-- 配方数据 -->
+<script>
+// PP is ordered as on the camera. Six color depths are always R, G, B, C, M, Y.
+// Detail = level, V/H, B/W type, limit, crispening, highlight. Level alone means Auto is suggested.
+// Null depth / WB shift = not specified by the author, not an explicit zero.
+const veres = [0, 2, 3, 7, 7, 4];
+const reggie = [0, 0, 3, 0, 7, 4];
+const sketch = [-7, 2, 1, 0, 7, 4];
+const mono = [-7, 2, 5, 0, 7, 4];
+const sources = {
+  veres: ['Veres Deni Alex', 'https://www.veresdenialex.com/8-free-sony-film-simulations'],
+  sketch: ['PhotoSketchPad', 'https://photosketchpad.blogspot.com/2024/07/sony-picture-profile-e-film-recipes.html'],
+  reggie: ['Reggie’s Portra 400 V2'],
+  red: ['Noelle Red'],
+  chat: ['社区配方 · 出处待核实'],
+  trial: ['本站试调 · 未实拍']
+};
+
+function recipe(id, name, art, palette, look, tags, scenes, pp, wb, source, note = '', aliases = '') {
+  const [black, gamma, range, level, knee, mode, saturation, phase, depth, detail] = pp;
+  return {id, name, art, palette: palette.split(' '), look, tags: tags.split(' '), scenes: scenes.split(' '),
+    black, gamma, range, level, knee, mode, saturation, phase, depth, detail, wb, source, note, aliases};
+}
+
+const recipes = [
+  recipe('gold', 'Kodak Gold 200', ['Kodak','GOLD','200','ffc21b','d6281e','371619'],
+    '85432d cd7138 f1ad40 f5d68e 819381', '暖金色调，复古明亮', '暖色 复古 高饱和', '旅行 日常 街拍',
+    [-5,'Movie','宽',7,[75,4],'S-Gamut3',32,6,[-4,0,5,5,5,4],veres], [8000,'B3','M1.75'], 'veres',
+    '原表也列出 S-Gamut 作为备选。', '柯达 金胶卷 黄金 金黄'),
+  recipe('pro400h', 'Fujifilm Pro 400H', ['FUJIFILM','PRO','400H','f3f1dd','147454','184f40'],
+    '43786c 84b1a0 bcd6c2 f2ebcf e5baaa', '清新青绿，柔和淡雅', '冷色 青绿 低饱和 柔和', '人像 花卉 婚礼',
+    [0,'Movie','宽',7,[80,4],'Still',11,-3,[-4,7,-3,-3,-5,-3],veres], [3500,'A7','M0.25'], 'veres',
+    '作者将黄色通道写为「+-3」。暂按 −3 列出，正负号仍待确认。', '富士 Fuji 400H'),
+  recipe('ektar', 'Kodak Ektar 100', ['Kodak','EKTAR','100','bc252b','ffd13f','ffffff'],
+    '952d30 de5742 e8af49 4c8263 345575', '高饱和，浓郁鲜艳', '高饱和 高反差 暖色', '风光 建筑 花卉',
+    [6,'Still','宽',-7,[75,4],'S-Gamut3.Cine',25,2,[-3,7,5,5,5,1],veres], [5000,'A2','M1'], 'veres', '', '柯达 伊克塔'),
+  recipe('portra', 'Kodak Portra 400', ['Kodak','PORTRA','400','f7d58c','842746','412522'],
+    'ac6b55 d79c7f f2cba8 efe2c7 96a496', '柔和肤色，低反差', '暖色 柔和 低反差 低饱和', '人像 日常 婚礼',
+    [-5,'Movie','宽',-7,[95,2],'Still',-1,1,[0,7,2,4,3,2],reggie], ['AWB 白优先','A2','0'], 'reggie',
+    '使用 Reggie’s V2。V1 需要 S-Cinetone，α7R IV 不支持。可在设置指南查看两版差异。', '柯达 炮塔 Reggie’s Portra 400 V2 Reggie'),
+  recipe('800t', 'CineStill 800T', ['CineStill','800','T','162d3c','e54a32','fbf5e5'],
+    '152938 24607b 65a9af e79266 d7493d', '冷调蓝绿，霓虹电影感', '冷色 青绿 电影感 高反差', '夜景 城市 街拍',
+    [-2,'Cine2','宽',1,[95,2],'Cinema',2,2,[4,-1,-2,-3,2,2],[-1]], ['约 3200 K',null,null], 'chat',
+    '以钨丝灯为起点。混合光源下按现场肤色微调。','电影卷 夜拍 蓝调'),
+  recipe('50d', 'CineStill 50D', ['CineStill','50','D','f5ecd4','158ca6','173441'],
+    '437f92 81b8b7 f8edcb e3b17e c26d58', '日光通透，电影质感', '电影感 柔和 青绿', '城市 街拍 旅行',
+    [0,'Still','中',7,[75,4],'Still',10,-3,[4,5,-2,3,5,2],veres], [7400,'B4','M1.5'], 'veres', '', '电影卷 白天'),
+  recipe('portra800', 'Kodak Portra 800', ['Kodak','PORTRA','800','edbd6d','702848','4b2024'],
+    '754433 b57659 dda37a f3d6a7 84918b', '暖调肤色，暗部柔和', '暖色 柔和 低反差', '人像 夜景 室内',
+    [-15,'S-Log2 / S-Log3','中',-7,[75,5],'Still','+20 或 +32',3,[3,5,5,7,7,-3],veres], [4500,'A7','M1'], 'veres',
+    '关闭伽玛显示辅助。S-Log 下黑色等级不可调，原表为 −15。斜率 +5 可能使膝点失效，建议先试 +20 饱和度。','柯达 炮塔'),
+  recipe('negative', 'Classic Negative', ['FUJIFILM','CLASSIC','NEG','ede2c3','93332b','2b4434'],
+    '334f4b 78967c e1c69b cf7e57 90403b', '青绿阴影，复古红棕', '复古 青绿 高反差', '街拍 城市 日常',
+    [-2,'Still','中',-5,'pending','S-Gamut3.Cine',14,5,[1,2,4,4,1,0],[-3]], ['AWB',null,null], 'chat',
+    '原配方的膝点模式标注冲突，建议先用自动（Still 下禁用膝点），曝光补偿从 −0.3 EV 试起。','富士 经典负片 CN'),
+  recipe('gold2', 'Kodak Gold 200 V2', ['Kodak','GOLD','200','ffb919','b22b23','361813'],
+    '8f5031 e48a37 f4bb4b f4dda1 6c8d72', '金黄高光，暗部浓厚', '暖色 复古 高饱和', '旅行 街拍 日常',
+    [-5,'Cine3','窄',-7,[75,4],'S-Gamut3',32,5,[3,-3,-5,-3,3,-2],veres], [4600,'A7','G1.25'], 'chat',
+    '与第一版的伽玛、色彩浓度和白平衡均不同。', '柯达 金胶卷'),
+  recipe('ev', 'Ev Pro+', ['EV LAB','PRO','+','eb923b','282e39','252626'],
+    '443135 a3543d d89156 f3c98e 657376', '深黑暖调，电影感', '暖色 电影感 高反差', '人像 城市 创意',
+    [-10,'Cine1','中',7,null,'S-Gamut3',25,5,[-3,4,3,3,-2,2],veres], [4300,'A3.5','0'], 'veres',
+    '原表也列出 S-Gamut 作为备选。'),
+  recipe('senova', 'Senova Light', ['SENOVA','LIGHT','SL','f9d5bb','bd6342','843d32'],
+    '805340 d89168 f8cd91 f7e6c2 89a291', '高光偏暖，明暗分明', '暖色 高反差', '人像 日常 旅行',
+    [-15,'Cine3','宽',7,[85,4],'S-Gamut3',20,7,[-5,-1,3,4,5,2],veres], [8000,'B2','M2'], 'veres'),
+  recipe('vektro', 'Vektro 100', ['VEKTRO','COLOR','100','245c6d','efb345','ffffff'],
+    '173c59 267891 75aca6 f1c647 c14e34', '青蓝浓郁，色彩鲜艳', '冷色 高饱和 高反差', '风光 日常 城市',
+    [-15,'Still','宽',-7,[92.5,5],'S-Gamut3',27,6,[5,7,5,5,2,0],veres], [4000,'A5','M0.5'], 'veres', '斜率 +5 可能使膝点失效。'),
+  recipe('solstice', 'Solstice', ['NOELLE','SOLSTICE','S','fbd385','9e532d','76311f'],
+    '9e612f e39d49 f1c97e f5e3be 92a16b', '温暖日晒，自然肤色', '暖色 柔和', '人像 风光 旅行',
+    [-9,'Cine4','宽',7,[75,4],'Cinema',5,-3,[4,3,5,5,-5,-4],[0]], [4800,'A7','M1'], 'red', '', '夏至 阳光'),
+  recipe('kino', 'Kino', ['NOELLE','KINO','K','a6c6ce','27485a','192635'],
+    '1e3343 346372 769899 d7c9ad bd825d', '冷青蓝调，暗部深邃', '冷色 青绿 电影感', '城市 建筑 夜景',
+    [-15,'Cine4','窄',7,null,'Pro',3,7,[-3,6,2,2,-3,-3],[0]], [5200,'0','0'], 'red'),
+  recipe('bwxx', 'CineStill BwXX', ['CineStill','Bw','XX','252525','adaeaa','f2f2ef'],
+    '1e1d1c 4e4d4b 898985 c1c1bc ecebe8', '黑白电影，暗部厚重', '黑白 高反差 电影感', '街拍 人像 纪实',
+    [-4,'Cine4','中',-2,[85,0],'黑白',-32,0,[0,0,0,0,0,0],[-2]], ['约 5500 K',null,null], 'chat', '', 'Double X 电影卷'),
+
+  // The conversation named these styles without numerical settings.
+  recipe('chrome', 'Classic Chrome', ['FUJIFILM','CLASSIC','CHROME','ddd9c6','577987','253e43'],
+    '395862 86968a d0be94 a77550 85473c', '低饱和，复古灰蓝', '复古 冷色 低饱和', '纪实 街拍 旅行',
+    [-7,'Still','中',7,[75,4],'Still',-4,-2,null,sketch], [4400,'A7','M0.25'], 'sketch', '', '富士 经典正片 CC'),
+  recipe('eterna', 'Fujifilm Eterna', ['FUJIFILM','ETERNA','E','485847','c4aa64','fffcec'],
+    '37474b 6b837f a6ab95 ddcaac b78972', '柔和低反差，电影感', '电影感 柔和 低反差 低饱和', '城市 人像 纪实',
+    [-15,'HLG','中',0,null,'BT.2020',15,5,null,sketch], [4300,'A3','M1.5'], 'sketch',
+    'HLG 下黑伽玛固定为 0，自动膝点禁用。注意 HDR 与普通屏幕的显示差异。', '富士 电影'),
+  recipe('k64', 'Kodachrome 64', ['Kodak','KODACHROME','64','f2bf31','ac2622','52231e'],
+    '8c3530 c1663a e9b456 58745a 355872', '复古浓色，红蓝鲜明', '复古 高饱和 暖色', '旅行 街拍 风光',
+    [8,'Still','宽',7,[75,4],'Still',10,-3,null,[-3,2,1,0,7,4]], ['3400–4200 K','A7','M0.75'], 'sketch',
+    '采用 Kodachrome 64 V1。按现场光线在范围内选色温。','柯达 Kodak 柯达克罗姆'),
+  recipe('astia', 'Fujifilm Astia', ['FUJIFILM','ASTIA','100F','edd9ce','9d4265','62344d'],
+    '92675e d49b94 ecc5af efe0c8 a0b9a3', '粉调肤色，柔和自然', '柔和 暖色 低反差', '人像 花卉 婚礼',
+    [-4,'Still','中',4,[75,4],'Movie',0,0,null,sketch], [4000,'A7','M0.5'], 'sketch', '', '富士 柔和'),
+  recipe('portra160', 'Kodak Portra 160', ['Kodak','PORTRA','160','f1d496','673146','452429'],
+    'b3806d d5a68a edcab0 f1e7d4 a4b0a0', '浅暖肤色，细腻柔和', '暖色 柔和 低反差', '人像 婚礼 日常',
+    [-4,'Cine4','中',5,[80,2],'Cinema',15,4,null,sketch], [3800,'A6','G0.5'], 'sketch', '', '柯达 炮塔'),
+  recipe('ultra', 'Kodak UltraMax 400', ['Kodak','ULTRAMAX','400','245091','ffc31c','fefefe'],
+    '284f8c 508a9d f3ce76 e69547 c65038', '鲜明蓝天，暖黄亮部', '暖色 高饱和 复古', '旅行 日常 风光',
+    [3,'Still','宽',-7,[75,3],'Pro',2,-1,null,sketch], [3800,'A5.5','G0.5'], 'sketch', '', '柯达'),
+  recipe('tri', 'Kodak Tri-X 400', ['Kodak','TRI-X','400','292828','f8ba2b','ffffff'],
+    '171717 383838 767676 c3c3c3 f7f7f7', '硬朗黑白，明暗分明', '黑白 高反差 复古', '纪实 街拍 人像',
+    [3,'Cine1','窄',5,[75,2],'黑白',24,0,[3,3,3,2,3,2],mono], [5500,'A3','G2'], 'sketch',
+    '原表 V/H 为 +3，超出本机范围，按上限 +2 显示。黑白模式下以色彩浓度调节灰阶。','柯达'),
+  recipe('acros', 'Fujifilm Acros', ['FUJIFILM','ACROS','100','deded4','343735','262a27'],
+    '262626 5d5d5d 929292 c4c4c4 eaeaea', '细腻黑白，灰阶丰富', '黑白 柔和', '建筑 街拍 人像',
+    [-11,'Still','中',-3,[85,0],'黑白',15,0,[-1,1,-1,3,-3,-1],mono], ['AWB','0','0'], 'sketch',
+    '采用 Acros X。原表 V/H 为 +3，按本机上限 +2 显示。','富士'),
+  recipe('velvia', 'Fujifilm Velvia 50', ['FUJIFILM','Velvia','50','158155','c63164','f9fbe5'],
+    '204d52 368355 d6ba45 d85144 8c355e', '高饱和，红绿浓烈', '高饱和 高反差', '风光 花卉 旅行',
+    [-3,'Still','中',-3,[90,1],'Still',12,0,[3,3,2,1,2,1],[0]], [5500,'0','0'], 'trial',
+    '这组试调参数强调红绿和反差，未验证与原片的匹配度。','富士 反转片'),
+  recipe('nostalgic', 'Nostalgic Negative', ['FUJIFILM','NOSTALGIC','NEG','e5b174','783e2e','532b26'],
+    '614136 9c6850 cd9264 f1c78a c4ac83', '琥珀高光，怀旧暖棕', '复古 暖色 柔和', '日常 人像 旅行',
+    [2,'Cine2','宽',3,[85,0],'Cinema',3,1,[1,-1,-1,0,0,2],[-2]], [5300,'A2','M0.5'], 'trial',
+    '这组试调参数偏暖并提亮暗部，未验证与原片的匹配度。','富士 怀旧负片')
+];
+</script>
+
+<!-- 胶卷标签 -->
+<script>
+// A small 35 mm cartridge diagram. Each label encodes the stock and speed.
+function cartridge({id, art: [brand, label, speed, paper, band, ink]}) {
+  const kodak = brand === 'Kodak', fuji = brand === 'FUJIFILM', cine = brand === 'CineStill';
+  const color = '#' + ink, stripe = '#' + band;
+  const paint = name => 'url(#' + id + name + ')';
+  const type = (x,y,size,weight,fill,words,width,extra = '') =>
+    `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}"
+       textLength="${width}" lengthAdjust="spacingAndGlyphs" ${extra}>${words}</text>`;
+  const box = (y,h,fill) => `<rect x="15" y="${y}" width="72" height="${h}" fill="${fill}"/>`;
+  const mark = ['gold','gold2'].includes(id) ? '#d62416' : id === 'ektar' ? '#ffcf32' : color;
+  let print;
+  if (cine) {
+    print = box(28,2,stripe) + type(20,43,14,900,color,brand,61,'font-style="italic"')
+      + type(19,71,30,900,stripe,label,44) + type(63,71,26,900,color,speed,17)
+      + box(76,2,stripe) + type(21,85,5,600,color,'MOTION PICTURE FILM',56);
+  } else if (kodak) {
+    const portra = label === 'PORTRA';
+    print = type(20,36,4.8,700,color,'PROFESSIONAL',40)
+      + type(18,55,22,900,mark,brand,62,'letter-spacing="-1.3"')
+      + box(60,portra ? 27 : 18,stripe)
+      + type(20,73,13,900,['tri','ultra','ektar'].includes(id)?'#27191b':'white',label,Math.min(60,label.length*10.8))
+      + type(portra?44:39,portra?85:92,portra?13:16,900,portra?'white':color,speed,34)
+      + type(21,portra?93:88,5.5,700,color,'135',11);
+  } else if (fuji) {
+    print = box(28,20,stripe) + type(19,43,13,900,'white',brand,60)
+      + '<path d="M45 31h5l-5 5z" fill="#ed4532"/>'
+      + type(20,63,14,900,color,label,Math.min(58,label.length*10.4),'font-style="italic"')
+      + type(19,82,20,900,color,speed,57) + box(86,3,stripe) + box(91,1,stripe);
+  } else {
+    print = type(20,42,11,800,color,brand,53) + box(49,4,stripe)
+      + type(20,68,15,900,color,label,58) + type(20,87,18,900,color,speed,28);
+  }
+  return `<svg class="roll" aria-hidden="true" viewBox="0 0 104 124" font-family="Arial, sans-serif">
+    <defs>
+      <linearGradient id="${id}metal">
+        <stop stop-color="#090909"/><stop offset=".08" stop-color="#30302e"/><stop offset=".23" stop-color="#535351"/>
+        <stop offset=".33" stop-color="#262625"/><stop offset=".62" stop-color="#101010"/><stop offset=".91" stop-color="#020202"/><stop offset="1" stop-color="#333"/>
+      </linearGradient>
+      <linearGradient id="${id}shade">
+        <stop stop-opacity=".58"/><stop offset=".09" stop-opacity=".14"/><stop offset=".26" stop-color="white" stop-opacity=".2"/>
+        <stop offset=".42" stop-color="white" stop-opacity=".03"/><stop offset=".62" stop-opacity="0"/>
+        <stop offset=".88" stop-opacity=".2"/><stop offset="1" stop-opacity=".57"/>
+      </linearGradient>
+      <radialGradient id="${id}shadow"><stop stop-opacity=".32"/><stop offset="1" stop-opacity="0"/></radialGradient>
+      <clipPath id="${id}wrap"><rect x="15" y="26" width="72" height="80"/></clipPath>
+    </defs>
+    <ellipse cx="53" cy="115" rx="51" ry="7" fill="${paint('shadow')}"/>
+    <g fill="${paint('metal')}">
+      <rect x="37" y="5" width="28" height="19" rx="2"/>
+      <ellipse cx="51" cy="5" rx="14" ry="1.8" fill="#393937"/><ellipse cx="51" cy="5" rx="10" ry="1" fill="#111"/>
+      <rect x="20" y="17" width="62" height="9" rx="4"/>
+      <rect x="12" y="20" width="78" height="9" rx="2.8"/>
+      <rect x="83" y="28" width="9" height="78" rx="1"/>
+      <rect x="15" y="26" width="72" height="84"/>
+      <rect x="12" y="104" width="78" height="10" rx="3"/>
+      <rect x="21" y="112" width="60" height="4" rx="2"/>
+    </g>
+    <g clip-path="url(#${id}wrap)">
+      ${box(27,78,'#'+paper)}${print}
+      ${box(95,10,'#eeeae1')}
+      <path stroke="#161616" stroke-width="7" stroke-dasharray="1 2 2 1 4 1 2 1 1 1 1 3 2 3 1 1 2 1" d="M16 100h34"/>
+      ${type(53,103,7,900,'#101010','DX  36',26)}
+      ${box(26,80,paint('shade'))}
+    </g>
+    <path d="M14 22h74M14 107h74" stroke="white" opacity=".2"/>
+    <path d="M15 26h72M15 105h72" stroke="#080807" stroke-width="2"/>
+  </svg>`;
+}
+</script>
+
+<!-- 表格与筛选 -->
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const icons = {
+  search:'M20.5 20.5 16 16 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0',
+  book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+  sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+  moon:'M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z',
+  palette:'M12 3a9 9 0 1 0 0 18q3 0 2-3c-1-2 0-3 2-3h2c5 0 4-12-6-12ZM7 12h.6m1-4h.6m3.3-1h.6m3 3h.6',
+  scene:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM3 17l5-5 4 4 4-6 5 6M10 8a1 1 0 1 1-2 0 1 1 0 1 1 2 0',
+  star:'m12 2.7 3 6.1 6.8 1-4.9 4.8 1.1 6.7-6-3.2-6 3.2 1.1-6.7-4.9-4.8 6.8-1Z',
+  down:'m6 9 6 6 6-6',left:'m14.5 6-6 6 6 6',right:'m9.5 6 6 6-6 6',x:'m6 6 12 12M6 18 18 6',
+  sliders:'M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M18 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+  film:'M3 3h18v18H3zM7 3v18M17 3v18M3 9h4m10 0h4M3 15h4m10 0h4',
+  layers:'m12 3 10 5-10 5L2 8ZM2 12l10 5 10-5M2 16l10 5 10-5',
+  detail:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5m0-9v.5'
+};
+function icon(name) {
+  return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[name]}"/></svg>`;
+}
+document.querySelectorAll('[data-icon]').forEach(el => el.outerHTML = icon(el.dataset.icon));
+const viewport = $('#viewport'), table = $('table'), query = $('#query'), color = $('#color'), scene = $('#scene');
+const saved = $('#saved'), theme = $('#theme'), guide = $('#guide');
+function read(key, fallback) {
+  try { return JSON.parse(localStorage.getItem('film.' + key)) ?? fallback; } catch { return fallback; }
+}
+function write(key, value) {
+  try { localStorage.setItem('film.' + key, JSON.stringify(value)); } catch { /* Session only. */ }
+}
+const stars = new Set(read('stars', [])), collapsed = new Set();
+let onlySaved = false;
+let results = recipes;
+function setTheme(dark) {
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  theme.innerHTML = icon(dark ? 'sun' : 'moon');
+  theme.title = dark ? '切换浅色模式' : '切换深色模式';
+  theme.setAttribute('aria-label', theme.title);
+}
+let initialDark = read('dark', false);
+try {
+  const preference = localStorage.getItem('blog-theme') || localStorage.getItem('marconi-theme');
+  if (preference) initialDark = preference === 'dark';
+} catch { /* Storage is optional. */ }
+setTheme(initialDark);
+theme.onclick = () => {
+  const dark = document.documentElement.dataset.theme !== 'dark';
+  setTheme(dark);
+  try { localStorage.setItem('blog-theme', dark ? 'dark' : 'light'); } catch { /* Session only. */ }
+};
+$('#guideButton').onclick = () => guide.showModal();
+$('#close').onclick = () => guide.close();
+guide.onclick = e => { if (e.target === guide) guide.close(); };
+
+const signed = n => typeof n === 'number' ? n > 0 ? '+' + n : String(n).replace('-','−') : n;
+const suggest = value => value + ' <small>建议</small>';
+const temp = r => typeof r.wb[0] === 'number' ? r.wb[0] + ' K' : r.wb[0];
+const shift = (r, i) => r.wb[i] ?? suggest('0');
+const depth = (r, i) => {
+  if (!r.depth) return suggest('0');
+  const value = signed(r.depth[i]);
+  return r.id === 'pro400h' && i === 5 ? value + ' <small>待确认</small>' : value;
+};
+const groups = [
+  ['sliders','图片配置文件','Picture Profile',[
+    ['黑色等级','Black Level',r => r.id === 'portra800' ? '不可调' : signed(r.black)],
+    ['伽玛','Gamma',r => r.gamma],
+    ['黑伽玛范围','Black Gamma · Range',r => r.gamma === 'HLG' ? '—' : r.range + ' · ' + ({宽:'Wide',中:'Middle',窄:'Narrow'})[r.range]],
+    ['黑伽玛等级','Black Gamma · Level',r => signed(r.level)],
+    ['膝点模式','Knee · Mode',r => r.knee === 'pending' ? suggest('自动') : r.knee ? '手动' : '自动'],
+    ['膝点','Knee · Point',r => Array.isArray(r.knee) ? r.knee[0]+'%' : '—'],
+    ['斜率','Knee · Slope',r => Array.isArray(r.knee) ? signed(r.knee[1]) : '—'],
+    ['色彩模式','Color Mode',r => r.mode],
+    ['饱和度','Saturation',r => signed(r.saturation)],
+    ['色彩相位','Color Phase',r => signed(r.phase)]
+  ]],
+  ['layers','色彩浓度','Color Depth', ['红色','绿色','蓝色','青色','品红','黄色'].map((name,i) =>
+    [name, 'RGBCMY'[i], r => depth(r,i)])],
+  ['detail','细节','Detail',[
+    ['等级','Level',r => signed(r.detail[0])],
+    ['调整模式','Mode',r => r.detail.length === 1 ? suggest('自动') : '手动'],
+    ...[['垂直 / 水平平衡','V/H Balance'],['黑白平衡','B/W Balance'],['限制','Limit'],
+        ['勾边清晰化','Crispening'],['高亮细节','Hi-Light Detail']].map(([name,en],i) =>
+      [name, en, r => r.detail.length === 1 ? '—' : i === 0 ? signed(r.detail[1]) :
+        i === 1 ? 'Type ' + r.detail[2] : r.detail[i+1]])
+  ]],
+  ['sun','白平衡','White Balance',[
+    ['模式 / 色温','Mode / Kelvin',temp],
+    ['琥珀 / 蓝','A – B',r => shift(r,1)],
+    ['绿 / 品红','G – M',r => shift(r,2)],
+    ['调整方法','WB Shift',r => (r.wb[0] === 'AWB 白优先' ? '自动，优先级设为白' :
+      r.wb[0] === 'AWB' ? '选择自动白平衡' : '选色温/滤光片，后转盘调至 ' + temp(r)) +
+      (r.wb[1] == null ? '，偏移建议从中心试起。' : r.wb[1] === '0' && r.wb[2] === '0' ?
+        '，偏移归零。' : '，按右键微调至 ' + r.wb.slice(1).filter(x => x !== '0').join('、') + '。')]
+  ]],
+  ['info','配方说明','Notes',[
+    ['来源','Source',r => {
+      const [name, url] = sources[r.source];
+      return url ? `<a href="${url}" target="_blank" rel="noopener">${name} ↗</a>` : name;
+    }],
+    ['拍摄提示','Notes',r => r.note || '—']
+  ]]
+];
+function row(label, en, value, style = '') {
+  return `<tr class="${style}"><th scope="row">${label}<span>${en}</span></th>` +
+    results.map(r => `<td>${value(r)}</td>`).join('') + '</tr>';
+}
+function section([key, label, en, fields]) {
+  const open = !collapsed.has(key);
+  return `<tbody><tr class="group"><th scope="rowgroup" colspan="${results.length+1}">
+    <button data-group="${key}" aria-expanded="${open}" aria-controls="rows-${key}">${icon(key)}${label}<span>${en}</span>${icon('down')}</button>
+    </th></tr></tbody><tbody id="rows-${key}" ${open ? '' : 'hidden'}>` +
+    fields.map(([name,sub,get]) => row(name,sub,get,['Notes','WB Shift'].includes(sub) ? 'note' : '')).join('') + '</tbody>';
+}
+function drawTable() {
+  table.innerHTML = `<colgroup><col class="label-col"><col span="${results.length}"></colgroup>
+    <thead>
+      <tr class="art"><th>${icon('film')}</th>${results.map(r => `<td>
+        <button class="star" aria-label="收藏 ${r.name}" aria-pressed="${stars.has(r.id)}" data-id="${r.id}">${icon('star')}</button>
+        ${cartridge(r)}${r.source === 'trial' ? '<small class="trial">试调</small>' : ''}
+      </td>`).join('')}</tr>
+      <tr class="names"><th scope="col">配方名称<span>Film Simulation</span></th>
+        ${results.map(r => `<th scope="col">${r.name}</th>`).join('')}</tr>
+    </thead><tbody>` +
+    row('色彩特点','Color',r => `<div class="swatches">${r.palette.map(c=>`<b style="background:#${c}"></b>`).join('')}</div>${r.look}`,'look') +
+    row('应用场景','Scenes',r => r.scenes.map(s => `<span class="chip">${s}</span>`).join(''),'scenes') +
+    '</tbody>' + groups.map(section).join('');
+}
+table.onclick = e => {
+  const button = e.target.closest('button');
+  if (!button) return;
+  const {id,group} = button.dataset;
+  if (id) {
+    stars.has(id) ? stars.delete(id) : stars.add(id);
+    write('stars', [...stars]);
+    button.setAttribute('aria-pressed',stars.has(id));
+    if (onlySaved) filter(false);
+  } else if (group) {
+    collapsed.has(group) ? collapsed.delete(group) : collapsed.add(group);
+    $('#rows-'+group).hidden = collapsed.has(group);
+    button.setAttribute('aria-expanded', !collapsed.has(group));
+  }
+};
+
+function arrows() {
+  $('#prev').disabled = viewport.scrollLeft < 1;
+  $('#next').disabled = viewport.scrollLeft >= viewport.scrollWidth - viewport.clientWidth - 1;
+}
+function resize() {
+  const width = viewport.clientWidth;
+  const label = width < 600 ? Math.round(Math.min(138,width*.33)) : width < 900 ? 158 : 194;
+  const available = width - label;
+  const slots = Math.max(1,Math.floor(available / (width < 900 ? 184 : 205)));
+  const step = Math.max(180, available / Math.min(slots, Math.max(1,results.length)));
+  table.style.setProperty('--label',label+'px');
+  table.style.width = (label + results.length*step) + 'px';
+  viewport.style.setProperty('--view',width+'px');
+  arrows();
+}
+function scrollColumn(direction) {
+  const width = $('.names th:nth-child(2)')?.getBoundingClientRect().width;
+  if (!width) return;
+  viewport.scrollTo({left:(Math.round(viewport.scrollLeft/width)+direction)*width,
+    behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+}
+$('#prev').onclick = () => scrollColumn(-1);
+$('#next').onclick = () => scrollColumn(1);
+viewport.addEventListener('scroll', arrows, {passive:true});
+new ResizeObserver(resize).observe(viewport);
+const normalize = s => s.toLowerCase().replace(/[\s'’·-]/g,'');
+const indexed = recipes.map(r => normalize([r.name,r.aliases,r.look,...r.tags,...r.scenes,
+  r.tags.includes('冷色')?'冷调':'',r.tags.includes('暖色')?'暖调':'',
+  r.source === 'trial'?'试调':''].join(' ')));
+function filter(resetPosition = true) {
+  const terms = query.value.trim().split(/\s+/).map(normalize);
+  results = recipes.filter((r,i) => (!color.value || r.tags.includes(color.value)) &&
+    (!scene.value || r.scenes.includes(scene.value)) && (!onlySaved || stars.has(r.id)) &&
+    terms.every(t => indexed[i].includes(t)));
+  $('#count').innerHTML = `共 <strong>${results.length}</strong> 款`;
+  $('#clear').hidden = !query.value;
+  $('kbd').hidden = !!query.value;
+  $('.nav .reset').hidden = !(query.value || color.value || scene.value || onlySaved);
+  saved.setAttribute('aria-pressed',onlySaved);
+  $('#empty').hidden = !!results.length;
+  table.hidden = !results.length;
+  if (results.length) drawTable();
+  else {
+    const none = onlySaved && !stars.size;
+    $('#empty strong').textContent = none ? '还没有收藏配方' : '没有匹配的配方';
+    $('#empty p').textContent = none ? '点击胶卷右上角的星标，即可收藏。' : '换个关键词，或清除筛选条件再试。';
+  }
+  if (resetPosition) viewport.scrollTo(0,0);
+  resize();
+}
+for (const [select,field] of [[color,'tags'],[scene,'scenes']]) {
+  for (const item of new Set(recipes.flatMap(r => r[field]))) select.add(new Option(item,item));
+  select.onchange = () => filter();
+}
+query.oninput = () => filter();
+$('#clear').onclick = () => { query.value = ''; filter(); query.focus(); };
+saved.onclick = () => { onlySaved = !onlySaved; filter(); };
+document.querySelectorAll('.reset').forEach(button => button.onclick = () => {
+  query.value = color.value = scene.value = '';
+  onlySaved = false;
+  filter();
+});
+document.addEventListener('keydown', e => {
+  if (guide.open || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === '/' && e.target !== query) { e.preventDefault(); query.focus(); }
+  if (e.key === 'Escape' && e.target === query) $('#clear').click();
+});
+filter();
+</script>
+</body>
+</html>
