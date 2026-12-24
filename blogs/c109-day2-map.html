@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C109Day2场地图</title>
+  <style>
+    :root {
+      --bg-app: #0f172a;
+      --bg-stage: #111827;
+      --bg-panel: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-dark: #1e293b;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --special: #ea580c;
+      --special-soft: #fff7ed;
+      --x-color: #0f172a;
+      --x-soft: #f1f5f9;
+      --star: #f59e0b;
+      --radius: 10px;
+      --shadow-lg: 0 18px 40px -12px rgba(15, 23, 42, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg-app);
+      overflow: hidden;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      width: 100vw;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: #0b1220;
+      border-bottom: 1px solid #1e293b;
+      color: #f8fafc;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      text-decoration: none;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      padding: 5px 9px;
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+
+    .tabs {
+      display: flex;
+      max-width: 100%;
+      overflow-x: auto;
+      align-items: center;
+      gap: 6px;
+      background: #172033;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid #24324a;
+    }
+
+    .tab-btn {
+      flex-shrink: 0;
+      white-space: nowrap;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .tab-btn.active {
+      background: #2563eb;
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.4);
+    }
+
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .mode-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .mode-select {
+      background: #172033;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .mode-select:focus {
+      border-color: #3b82f6;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      position: relative;
+    }
+
+    /* Map Viewport */
+    .stage-wrap {
+      flex: 1;
+      position: relative;
+      background: radial-gradient(circle at 30% 20%, #1e293b 0%, #0f172a 75%);
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .stage-wrap.panning { cursor: grabbing; }
+    .stage-wrap:not(.panning) { cursor: grab; }
+
+    .map-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .map-canvas img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .map-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Booth SVG Hotspots */
+    .booth-link {
+      cursor: pointer;
+      outline: none;
+    }
+
+    .booth-rect {
+      fill: rgba(37, 99, 235, 0.0);
+      stroke: rgba(37, 99, 235, 0.22);
+      stroke-width: 1.5;
+      transition: fill 0.14s ease, stroke 0.14s ease, stroke-width 0.14s ease;
+    }
+
+    .booth-link.has-special .booth-rect {
+      stroke: rgba(234, 88, 12, 0.42);
+    }
+
+    .booth-link.has-x .booth-rect {
+      stroke: rgba(14, 165, 233, 0.42);
+    }
+
+    .booth-link:hover .booth-rect,
+    .booth-link:focus-visible .booth-rect {
+      fill: rgba(56, 189, 248, 0.28);
+      stroke: #0284c7;
+      stroke-width: 4;
+    }
+
+    .booth-link.selected .booth-rect {
+      fill: rgba(245, 158, 11, 0.26);
+      stroke: #f59e0b;
+      stroke-width: 5;
+    }
+
+    .booth-link.match .booth-rect {
+      fill: rgba(34, 211, 238, 0.28);
+      stroke: #06b6d4;
+      stroke-width: 4.5;
+    }
+
+    .booth-link.dimmed .booth-rect {
+      fill: rgba(15, 23, 42, 0.46);
+      stroke: transparent;
+    }
+
+    .booth-link.starred .booth-rect {
+      stroke: #f59e0b;
+      stroke-width: 3.5;
+    }
+
+    .booth-link.doujin .booth-rect {
+      fill: var(--cat-fill, rgba(244, 63, 94, 0.42));
+      stroke: var(--cat-stroke, #e11d48);
+      stroke-width: 3;
+    }
+
+    .booth-link.doujin:hover .booth-rect,
+    .booth-link.doujin.selected .booth-rect {
+      fill: var(--cat-fill-strong, rgba(244, 63, 94, 0.72));
+      stroke: #0f172a;
+      stroke-width: 4.5;
+    }
+
+    .cat-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .doujin-callout-bg {
+      fill: #0f172a;
+      stroke: #f43f5e;
+      stroke-width: 2.5;
+      filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.45));
+      transition: fill 0.14s ease, stroke 0.14s ease;
+    }
+
+    .booth-link.doujin:hover .doujin-callout-bg {
+      fill: #1e293b;
+      stroke: #fb7185;
+    }
+
+    .doujin-callout-text {
+      fill: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "PingFang SC", sans-serif;
+    }
+
+    .doujin-link-row {
+      cursor: pointer;
+    }
+
+    .doujin-link-hit {
+      fill: transparent;
+      rx: 6;
+      transition: fill 0.14s ease;
+    }
+
+    .doujin-link-row:hover .doujin-link-hit {
+      fill: rgba(244, 63, 94, 0.35);
+    }
+
+    .doujin-callout-sub {
+      fill: #fda4af;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "PingFang SC", sans-serif;
+      transition: fill 0.14s ease;
+    }
+
+    .doujin-link-row:hover .doujin-callout-sub {
+      fill: #ffffff;
+      text-decoration: underline;
+    }
+
+    @keyframes pulseRing {
+      0% { stroke-width: 4; stroke-opacity: 1; }
+      50% { stroke-width: 10; stroke-opacity: 0.45; }
+      100% { stroke-width: 4; stroke-opacity: 1; }
+    }
+
+    .booth-link.pulse .booth-rect {
+      animation: pulseRing 0.9s ease-in-out 2;
+    }
+
+    .star-dot {
+      pointer-events: none;
+    }
+
+    /* Floating Map Controls */
+    .map-hud-top {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 15;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+
+    .map-hud-top > * { pointer-events: auto; }
+
+    .hall-pills {
+      display: flex;
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(8px);
+      padding: 4px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .hall-pill {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .hall-pill.active {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .legend-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.84);
+      backdrop-filter: blur(8px);
+      color: #cbd5e1;
+      font-size: 11px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: -1px;
+    }
+
+    .zoom-controls {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(8px);
+      padding: 5px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      z-index: 15;
+    }
+
+    .zoom-btn {
+      appearance: none;
+      border: 0;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 32px;
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .zoom-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .zoom-readout {
+      color: #cbd5e1;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      min-width: 46px;
+      text-align: center;
+    }
+
+    /* Floating Hover Tooltip */
+    .tooltip {
+      position: fixed;
+      z-index: 50;
+      pointer-events: none;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 11px;
+      padding: 11px 13px;
+      max-width: 310px;
+      box-shadow: 0 20px 44px -10px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.1s ease, transform 0.1s ease;
+    }
+
+    .tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tt-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 5px;
+    }
+
+    .tt-no {
+      background: #2563eb;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tt-hall {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .tt-name {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .tt-desc {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.45;
+      margin-bottom: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tt-action {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 11px;
+    }
+
+    .tt-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tt-badge.special { background: rgba(234, 88, 12, 0.25); color: #fdba74; }
+    .tt-badge.x { background: rgba(56, 189, 248, 0.22); color: #7dd3fc; }
+    .tt-badge.site { background: rgba(148, 163, 184, 0.22); color: #e2e8f0; }
+
+    .tt-url {
+      color: #93c5fd;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Right Sidebar */
+    .sidebar {
+      width: 390px;
+      max-width: 42vw;
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      z-index: 20;
+    }
+
+    .sidebar-top {
+      padding: 12px 14px 10px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+      flex-shrink: 0;
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 9px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 32px 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: #e2e8f0;
+      color: #475569;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.show { display: flex; }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chips {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      appearance: none;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .chip:hover { border-color: #94a3b8; }
+    .chip.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+
+    .export-btn {
+      appearance: none;
+      border: 1px solid #f59e0b;
+      background: #fffbeb;
+      color: #b45309;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .export-btn:hover { background: #fef3c7; }
+
+    /* Selected Detail Banner */
+    .detail-card {
+      padding: 12px 14px;
+      background: #eff6ff;
+      border-bottom: 1px solid #bfdbfe;
+      display: none;
+      flex-shrink: 0;
+    }
+
+    .detail-card.show { display: block; }
+
+    .detail-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .detail-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+
+    .detail-desc {
+      font-size: 12px;
+      color: #334155;
+      line-height: 1.5;
+      margin: 5px 0 9px;
+    }
+
+    .detail-close {
+      border: 0;
+      background: rgba(15, 23, 42, 0.08);
+      color: #334155;
+      border-radius: 6px;
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Booth List */
+    .booth-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 10px 24px;
+    }
+
+    .list-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding: 4px 4px 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .booth-item {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 11px;
+      margin-bottom: 8px;
+      background: #fff;
+      cursor: pointer;
+      transition: border-color 0.14s, box-shadow 0.14s, background 0.14s;
+    }
+
+    .booth-item:hover {
+      border-color: #93c5fd;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+    }
+
+    .booth-item.selected {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .item-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .no-badge {
+      background: #0f172a;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .hall-tag {
+      font-size: 11px;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .star-btn {
+      border: 0;
+      background: transparent;
+      font-size: 16px;
+      line-height: 1;
+      color: #cbd5e1;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 5px;
+    }
+
+    .star-btn:hover { color: #f59e0b; background: #fffbeb; }
+    .star-btn.active { color: #f59e0b; }
+
+    .item-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 3px;
+      line-height: 1.3;
+    }
+
+    .item-summary {
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.4;
+      margin-bottom: 7px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .link-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      transition: transform 0.1s, opacity 0.12s;
+    }
+
+    .link-pill:hover { opacity: 0.88; transform: translateY(-1px); }
+    .link-pill.special { background: var(--special-soft); color: var(--special); border-color: #fed7aa; }
+    .link-pill.x { background: #0f172a; color: #ffffff; }
+    .link-pill.site { background: var(--accent-soft); color: var(--accent); border-color: #bfdbfe; }
+    .link-pill.youtube { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
+    .link-pill.instagram { background: #fdf2f8; color: #be185d; border-color: #fbcfe8; }
+    .link-pill.steam { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+
+    /* Overview Tab (Day 2 Doujin Halls) */
+    .overview-pane {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      background: #f8fafc;
+      padding: 22px 26px 40px;
+    }
+
+    .overview-pane.active { display: block; }
+
+    .ov-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .ov-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .ov-card h2 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+
+    .ov-card p {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .ov-card img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .ov-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-top: 8px;
+    }
+
+    .ov-table th, .ov-table td {
+      text-align: left;
+      padding: 8px 9px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .ov-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .ov-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .ov-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      background: #0f172a;
+      color: #fff;
+    }
+
+    .ov-btn.secondary {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 80;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .topbar { gap: 6px; padding: 8px; }
+      .tabs { order: 1; }
+      .hall-pills { max-width: 100%; overflow-x: auto; white-space: nowrap; }
+      .workspace { flex-direction: column; }
+      .sidebar { width: 100%; max-width: 100%; height: 46%; overflow-y: auto; border-left: 0; border-top: 1px solid var(--border); }
+      .ov-grid { grid-template-columns: 1fr; }
+      .brand-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <a class="brand-badge" href="../index.html" aria-label="返回主页">← 主页</a>
+        <div>
+          <div class="brand-title">C109Day2场地图</div>
+          <div class="brand-sub">2026.12.29–31 · Day 2 (12/30) 企业 10:30–17:00 / 同人 10:30–16:00</div>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="west">西 3・4 馆（企业）<span class="tab-count" data-tab-count="west">67</span></button>
+        <button class="tab-btn" data-tab="south">南 3・4 馆（企业）<span class="tab-count" data-tab-count="south">60</span></button>
+        <button class="tab-btn" data-tab="east7">东 7 馆（同人）<span class="tab-count" data-tab-count="east7">24</span></button>
+        <button class="tab-btn" data-tab="east123">东 1-3 馆（同人）<span class="tab-count" data-tab-count="east123">6</span></button>
+        <button class="tab-btn" data-tab="west12">西 1-2 馆（同人）<span class="tab-count" data-tab-count="west12">3</span></button>
+        <button class="tab-btn" data-tab="overview">Day 2 总览</button>
+      </nav>
+
+      <div class="mode-group">
+        <label for="clickMode">点击摊位：</label>
+        <select id="clickMode" class="mode-select">
+          <option value="inspect" selected>点摊位定位 / 点链接行跳转</option>
+          <option value="direct">点摊位直达特设主页 / X</option>
+          <option value="x-first">点摊位优先打开官方 X</option>
+        </select>
+      </div>
+    </header>
+
+    <main class="workspace" id="mapWorkspace">
+      <section class="stage-wrap" id="stageWrap">
+        <div class="map-hud-top">
+          <div class="hall-pills" id="hallPills"></div>
+          <div class="legend-pill">
+            <span><i class="legend-dot" style="background:#ea580c"></i>C109 特设页</span>
+            <span><i class="legend-dot" style="background:#0ea5e9"></i>含官方 X</span>
+            <span><i class="legend-dot" style="background:#f59e0b"></i>已收藏 ★</span>
+          </div>
+        </div>
+
+        <div class="map-canvas" id="mapCanvas">
+          <img id="mapImg" alt="C109 展馆地图" draggable="false" />
+          <svg class="map-overlay" id="mapOverlay" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+
+        <div class="zoom-controls">
+          <button class="zoom-btn" id="zoomOut" title="缩小">−</button>
+          <span class="zoom-readout" id="zoomReadout">100%</span>
+          <button class="zoom-btn" id="zoomIn" title="放大">+</button>
+          <button class="zoom-btn" id="zoomFit" title="适应窗口">适应窗口</button>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="search-box">
+            <input id="searchInput" class="search-input" type="text" placeholder="搜索摊位号、社团/企业名、IP（如 Noir / なごみ亭 / 2511 / Yostar）" />
+            <button id="searchClear" class="search-clear" title="清空">×</button>
+          </div>
+          <div class="filter-row">
+            <div class="chips" id="filterChips">
+              <button class="chip active" data-filter="all">全部</button>
+              <button class="chip" data-filter="special">特设页</button>
+              <button class="chip" data-filter="x">官方 X</button>
+              <button class="chip" data-filter="starred">★ 收藏 (<span id="starCount">0</span>)</button>
+            </div>
+            <button class="export-btn" id="exportStars" title="复制已收藏摊位清单">复制收藏</button>
+          </div>
+        </div>
+
+        <div class="detail-card" id="detailCard"></div>
+
+        <div class="booth-list" id="boothList"></div>
+      </aside>
+    </main>
+
+    <section class="overview-pane" id="overviewPane">
+      <div class="ov-grid">
+        <div class="ov-card">
+          <h2>Comic Market 109 全场同人区折页总览图</h2>
+          <p>因东 4～6 馆修缮停用，C109 同人区分布于东 1～3・7 馆、西 1～2 馆、南 1～2 馆；企业摊位位于西 3・4 馆与南 3・4 馆（点击顶部标签页即可进入全 127 个企业摊位的可点击互动地图）。</p>
+          <img src="c109-day2-map.assets/C109CtlgMapAll.png" alt="C109 全地区同人摊位总览图" />
+          <div class="ov-links">
+            <a class="ov-btn" href="https://webcatalog.circle.ms/" target="_blank" rel="noopener noreferrer">打开官方 Comike Web Catalog ↗</a>
+            <a class="ov-btn secondary" href="https://www.comiket.co.jp/info-a/C109/C109CtlgMap.html" target="_blank" rel="noopener noreferrer">官方高清 PDF 地图页 ↗</a>
+            <a class="ov-btn secondary" href="https://www.comiket.co.jp/info-c/C109/C109genre.html" target="_blank" rel="noopener noreferrer">官方题材代码表 ↗</a>
+            <a class="ov-btn secondary" href="c109-day2-map.assets/C109_InternationalMap.svg" target="_blank" rel="noopener noreferrer">查看会场设施导览图 (SVG) ↗</a>
+          </div>
+        </div>
+
+        <div class="ov-card">
+          <h2>Day 2（2026 年 12 月 30 日・周三）同人展馆配置</h2>
+          <p>Day 2 约有 11,000 个同人摊位（10:30–16:00），企业摊位持续开放至 17:00。</p>
+          <table class="ov-table">
+            <thead>
+              <tr><th>展馆</th><th>区块编号</th><th>Day 2 主要题材</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>东 1 馆</strong></td><td>ア01〜39、イ〜ス</td><td>动画（其他）</td></tr>
+              <tr><td><strong>东 2 馆</strong></td><td>ア40〜56、セ〜ハ</td><td>动画（其他）、高达、少女与战车、动画（少女）、FC(Jump 等)、TV/电影/特摄、创作(JUNE/BL)、FC(小说)</td></tr>
+              <tr><td><strong>东 3 馆</strong></td><td>ア57〜95、ヒ〜ヨ</td><td>FC(小说)、FC(少年)、FC(少女・青年)</td></tr>
+              <tr><td><strong>东 7 馆</strong></td><td>A〜W</td><td>同人软件、东方 Project、数字/同人音乐/VOCALOID/VR</td></tr>
+              <tr><td><strong>西 1 馆</strong></td><td>つ〜め</td><td>Cosplay</td></tr>
+              <tr><td><strong>西 2 馆</strong></td><td>あ〜ち</td><td>VTuber</td></tr>
+              <tr><td><strong>南 1 馆</strong></td><td>a33〜54、k〜t</td><td>VTuber、原创杂货</td></tr>
+              <tr><td><strong>南 2 馆</strong></td><td>a01〜32、b〜j</td><td>原创杂货</td></tr>
+              <tr><td><strong>西 3・4 / 南 3・4</strong></td><td>127 家企业</td><td>企业摊位（请在上方切回「西 3・4 馆」或「南 3・4 馆」交互查看）</td></tr>
+            </tbody>
+          </table>
+          <div class="ov-links">
+            <a class="ov-btn secondary" href="c109-day2-map.assets/pdfs/C109Map_e123_B4.pdf" target="_blank">东 1-3 馆 PDF</a>
+            <a class="ov-btn secondary" href="c109-day2-map.assets/pdfs/C109Map_e7_B4.pdf" target="_blank">东 7 馆 PDF</a>
+            <a class="ov-btn secondary" href="c109-day2-map.assets/pdfs/C109Map_w12_B4.pdf" target="_blank">西 1-2 馆 PDF</a>
+            <a class="ov-btn secondary" href="c109-day2-map.assets/pdfs/C109Map_s12_B4.pdf" target="_blank">南 1-2 馆 PDF</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="c109-day2-map.assets/data.js?v=20261224-3"></script>
+  <script>
+    (function () {
+      const DATA = window.C109_DATA;
+      const STORAGE_KEY = "c109_starred_booths_v1";
+
+      const state = {
+        tab: "west", // "west" | "south" | "overview"
+        hallSub: "all",
+        filter: "all", // "all" | "special" | "x" | "starred"
+        query: "",
+        clickMode: "inspect", // "inspect" | "direct" | "x-first"
+        selectedId: null,
+        starred: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")),
+        scale: 1,
+        tx: 0,
+        ty: 0,
+        dragging: false,
+        dragMoved: false,
+        dragStartX: 0,
+        dragStartY: 0,
+        startTx: 0,
+        startTy: 0,
+      };
+
+      const el = {
+        workspace: document.getElementById("mapWorkspace"),
+        overview: document.getElementById("overviewPane"),
+        stageWrap: document.getElementById("stageWrap"),
+        mapCanvas: document.getElementById("mapCanvas"),
+        mapImg: document.getElementById("mapImg"),
+        mapOverlay: document.getElementById("mapOverlay"),
+        hallPills: document.getElementById("hallPills"),
+        zoomReadout: document.getElementById("zoomReadout"),
+        zoomIn: document.getElementById("zoomIn"),
+        zoomOut: document.getElementById("zoomOut"),
+        zoomFit: document.getElementById("zoomFit"),
+        searchInput: document.getElementById("searchInput"),
+        searchClear: document.getElementById("searchClear"),
+        filterChips: document.getElementById("filterChips"),
+        starCount: document.getElementById("starCount"),
+        exportStars: document.getElementById("exportStars"),
+        detailCard: document.getElementById("detailCard"),
+        boothList: document.getElementById("boothList"),
+        clickMode: document.getElementById("clickMode"),
+        tooltip: document.getElementById("tooltip"),
+        toast: document.getElementById("toast"),
+      };
+
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.toast.classList.remove("show"), 2200);
+      }
+
+      function saveStars() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.starred]));
+        el.starCount.textContent = state.starred.size;
+      }
+
+      function getTargetLink(booth) {
+        if (state.clickMode === "x-first" && booth.xUrl) {
+          return { url: booth.xUrl, kind: "x", label: "官方 X" };
+        }
+        return {
+          url: booth.primaryUrl,
+          kind: booth.primaryKind,
+          label: booth.primaryLabel,
+        };
+      }
+
+      function escapeHtml(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function applyTransform() {
+        el.mapCanvas.style.transform = `translate(${state.tx}px, ${state.ty}px) scale(${state.scale})`;
+        el.zoomReadout.textContent = `${Math.round(state.scale * 100)}%`;
+      }
+
+      function fitToStage() {
+        if (state.tab === "overview") return;
+        const m = DATA.maps[state.tab];
+        const rect = el.stageWrap.getBoundingClientRect();
+        const padX = 24;
+        const padTop = 62;
+        const padBottom = 56;
+        const availW = Math.max(1, rect.width - padX * 2);
+        const availH = Math.max(1, rect.height - padTop - padBottom);
+        const s = Math.min(availW / m.width, availH / m.height);
+        state.scale = Math.min(2.5, s);
+        state.tx = (rect.width - m.width * state.scale) / 2;
+        state.ty = padTop + (availH - m.height * state.scale) / 2;
+        applyTransform();
+      }
+
+      function zoomAt(factor, clientX, clientY) {
+        const rect = el.stageWrap.getBoundingClientRect();
+        const cx = (clientX ?? (rect.left + rect.width / 2)) - rect.left;
+        const cy = (clientY ?? (rect.top + rect.height / 2)) - rect.top;
+        const prev = state.scale;
+        const next = Math.max(Math.min(0.05, prev), Math.min(3.5, prev * factor));
+        const ratio = next / prev;
+        state.tx = cx - (cx - state.tx) * ratio;
+        state.ty = cy - (cy - state.ty) * ratio;
+        state.scale = next;
+        applyTransform();
+      }
+
+      function focusBoothOnMap(booth) {
+        if (state.tab !== booth.map) {
+          switchTab(booth.map, false);
+        }
+        const rect = el.stageWrap.getBoundingClientRect();
+        const targetScale = Math.max(state.scale, Math.min(1.25, rect.width / 1100));
+        const bx = booth.box.x + booth.box.w / 2;
+        const by = booth.box.y + booth.box.h / 2;
+        state.scale = targetScale;
+        state.tx = rect.width / 2 - bx * state.scale;
+        state.ty = rect.height / 2 - by * state.scale;
+        applyTransform();
+
+        const node = el.mapOverlay.querySelector(`[data-id="${CSS.escape(booth.id)}"]`);
+        if (node) {
+          node.classList.remove("pulse");
+          void node.offsetWidth;
+          node.classList.add("pulse");
+        }
+      }
+
+      const CAT_COLORS = {
+        "東方Project": { stroke: "#e11d48", fill: "rgba(225,29,72,0.42)", strong: "rgba(225,29,72,0.75)", badge: "#e11d48" },
+        "VOCALOID": { stroke: "#0891b2", fill: "rgba(8,145,178,0.42)", strong: "rgba(8,145,178,0.75)", badge: "#0891b2" },
+        "虚拟歌手": { stroke: "#7c3aed", fill: "rgba(124,58,237,0.42)", strong: "rgba(124,58,237,0.75)", badge: "#7c3aed" },
+        "音乐企划": { stroke: "#d97706", fill: "rgba(217,119,6,0.42)", strong: "rgba(217,119,6,0.75)", badge: "#d97706" },
+        "Cosplay": { stroke: "#db2777", fill: "rgba(219,39,119,0.42)", strong: "rgba(219,39,119,0.75)", badge: "#db2777" },
+      };
+
+      function getFilteredBooths(scopeAllHalls = false) {
+        const q = state.query.trim().toLowerCase();
+        return DATA.booths.filter((b) => {
+          if (!scopeAllHalls && state.tab !== "overview" && b.map !== state.tab) return false;
+          if (!scopeAllHalls && state.hallSub !== "all") {
+            if (state.hallSub.startsWith("cat:")) {
+              if (b.category !== state.hallSub.slice(4)) return false;
+            } else if (b.hall !== state.hallSub) {
+              return false;
+            }
+          }
+          if (state.filter === "special" && !b.specialUrl) return false;
+          if (state.filter === "x" && !b.xUrl) return false;
+          if (state.filter === "starred" && !state.starred.has(b.id)) return false;
+          if (q) {
+            const hay = `${b.id} ${b.name} ${b.hall} ${b.category || ""} ${b.headline} ${b.desc} ${b.links.map((l) => l.url).join(" ")}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderHallPills() {
+        const m = DATA.maps[state.tab];
+        if (!m) return;
+        const mapBooths = DATA.booths.filter((b) => b.map === state.tab);
+        const pills = [{ id: "all", label: `全部 (${mapBooths.length})` }];
+        if (m.halls.length > 1) {
+          for (const h of m.halls) {
+            const cnt = mapBooths.filter((b) => b.hall === h).length;
+            const short = h.replace("ホール", "馆").replace("（ガールズエリア）", "·Girls");
+            pills.push({ id: h, label: `${short} (${cnt})` });
+          }
+        }
+        if (m.isDoujin) {
+          const cats = [...new Set(mapBooths.map((b) => b.category).filter(Boolean))];
+          if (cats.length > 1) {
+            for (const c of cats) {
+              const cnt = mapBooths.filter((b) => b.category === c).length;
+              pills.push({ id: `cat:${c}`, label: `${c} (${cnt})` });
+            }
+          }
+        }
+        el.hallPills.innerHTML = pills
+          .map((p) => `<button class="hall-pill ${state.hallSub === p.id ? "active" : ""}" data-hall="${escapeHtml(p.id)}">${escapeHtml(p.label)}</button>`)
+          .join("");
+      }
+
+      function renderMapOverlay() {
+        const m = DATA.maps[state.tab];
+        if (!m) return;
+
+        el.mapCanvas.style.width = `${m.width}px`;
+        el.mapCanvas.style.height = `${m.height}px`;
+        if (el.mapImg.getAttribute("src") !== m.image) {
+          el.mapImg.src = m.image;
+        }
+        el.mapOverlay.setAttribute("viewBox", `0 0 ${m.width} ${m.height}`);
+
+        const mapBooths = DATA.booths.filter((b) => b.map === state.tab);
+        const activeList = getFilteredBooths(false);
+        const activeIds = new Set(activeList.map((b) => b.id));
+        const hasActiveFilter = Boolean(state.query.trim() || state.filter !== "all" || state.hallSub !== "all");
+
+        const ns = "http://www.w3.org/2000/svg";
+        el.mapOverlay.innerHTML = "";
+        const denseDoujin = m.isDoujin && mapBooths.length > 3;
+        const deferredCallouts = [];
+
+        function appendDoujinCallout(parentEl, b, target, catColor) {
+          const cx = b.box.x + b.box.w / 2;
+          const cy = b.box.y + b.box.h / 2;
+          let off = b.calloutOffset;
+          if (!off) {
+            // Smart placement away from edges
+            const dx = cx > m.width * 0.62 ? -355 : 46;
+            const dy = cy > m.height * 0.72 ? -88 : -28;
+            off = { dx, dy };
+          }
+          const tagW = 320;
+          const tagH = 62;
+          const tx = Math.max(12, Math.min(m.width - tagW - 12, cx + off.dx));
+          const ty = Math.max(12, Math.min(m.height - tagH - 12, cy + off.dy));
+          const anchorX = tx + tagW / 2;
+          const anchorY = ty + tagH / 2;
+
+          const line = document.createElementNS(ns, "line");
+          line.setAttribute("x1", cx);
+          line.setAttribute("y1", cy);
+          line.setAttribute("x2", anchorX);
+          line.setAttribute("y2", anchorY);
+          line.setAttribute("stroke", catColor.stroke);
+          line.setAttribute("stroke-width", "3.5");
+          parentEl.appendChild(line);
+
+          const bg = document.createElementNS(ns, "rect");
+          bg.setAttribute("class", "doujin-callout-bg");
+          bg.setAttribute("x", tx);
+          bg.setAttribute("y", ty);
+          bg.setAttribute("width", tagW);
+          bg.setAttribute("height", tagH);
+          bg.setAttribute("rx", "12");
+          bg.setAttribute("style", `stroke:${catColor.stroke}`);
+          parentEl.appendChild(bg);
+
+          const t1 = document.createElementNS(ns, "text");
+          t1.setAttribute("class", "doujin-callout-text");
+          t1.setAttribute("x", tx + 14);
+          t1.setAttribute("y", ty + 27);
+          t1.textContent = b.shortLabel || `${b.id} · ${b.name}`;
+          parentEl.appendChild(t1);
+
+          const linkRow = document.createElementNS(ns, "a");
+          linkRow.setAttribute("class", "doujin-link-row");
+          linkRow.setAttribute("href", target.url);
+          linkRow.setAttribute("target", "_blank");
+          linkRow.setAttribute("rel", "noopener noreferrer");
+          linkRow.setAttribute("aria-label", `打开 ${b.name} ${target.label}`);
+
+          const hit = document.createElementNS(ns, "rect");
+          hit.setAttribute("class", "doujin-link-hit");
+          hit.setAttribute("x", tx + 8);
+          hit.setAttribute("y", ty + 33);
+          hit.setAttribute("width", tagW - 16);
+          hit.setAttribute("height", 24);
+          hit.setAttribute("rx", "6");
+          linkRow.appendChild(hit);
+
+          const handle = (b.xUrl || "").replace(/^https?:\/\/(x\.com|twitter\.com)\//i, "@");
+          const t2 = document.createElementNS(ns, "text");
+          t2.setAttribute("class", "doujin-callout-sub");
+          t2.setAttribute("x", tx + 14);
+          t2.setAttribute("y", ty + 49);
+          t2.textContent = `𝕏 ${handle}  ·  点击直达 X 主页 ↗`;
+          linkRow.appendChild(t2);
+
+          linkRow.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            if (state.dragMoved) {
+              ev.preventDefault();
+              return;
+            }
+            selectBooth(b.id, false, true);
+          });
+          parentEl.appendChild(linkRow);
+        }
+
+        for (const b of mapBooths) {
+          const target = getTargetLink(b);
+          const wrapTag = b.isDoujin ? "g" : "a";
+          const a = document.createElementNS(ns, wrapTag);
+          if (!b.isDoujin) {
+            a.setAttribute("href", target.url);
+            a.setAttribute("target", "_blank");
+            a.setAttribute("rel", "noopener noreferrer");
+          }
+          a.setAttribute("data-id", b.id);
+          a.setAttribute("aria-label", `${b.id} ${b.name} (${target.label})`);
+
+          const catColor = CAT_COLORS[b.category] || CAT_COLORS["東方Project"];
+          if (b.isDoujin) {
+            a.setAttribute("style", `--cat-stroke:${catColor.stroke};--cat-fill:${catColor.fill};--cat-fill-strong:${catColor.strong}`);
+          }
+
+          const cls = ["booth-link"];
+          if (b.isDoujin) cls.push("doujin");
+          if (b.specialUrl) cls.push("has-special");
+          else if (b.xUrl) cls.push("has-x");
+          if (state.starred.has(b.id)) cls.push("starred");
+          if (state.selectedId === b.id) cls.push("selected");
+          if (hasActiveFilter) {
+            cls.push(activeIds.has(b.id) ? "match" : "dimmed");
+          }
+          a.setAttribute("class", cls.join(" "));
+
+          const r = document.createElementNS(ns, "rect");
+          r.setAttribute("class", "booth-rect");
+          r.setAttribute("x", b.box.x);
+          r.setAttribute("y", b.box.y);
+          r.setAttribute("width", b.box.w);
+          r.setAttribute("height", b.box.h);
+          r.setAttribute("rx", "3");
+          a.appendChild(r);
+
+          if (b.isDoujin) {
+            const cx = b.box.x + b.box.w / 2;
+            const cy = b.box.y + b.box.h / 2;
+            const ring = document.createElementNS(ns, "circle");
+            ring.setAttribute("cx", cx);
+            ring.setAttribute("cy", cy);
+            ring.setAttribute("r", state.selectedId === b.id ? "20" : "14");
+            ring.setAttribute("fill", "none");
+            ring.setAttribute("stroke", catColor.stroke);
+            ring.setAttribute("stroke-width", state.selectedId === b.id ? "3.5" : "2.2");
+            ring.setAttribute("stroke-dasharray", "5 3");
+            ring.setAttribute("pointer-events", "none");
+            a.appendChild(ring);
+
+            if (!denseDoujin || state.selectedId === b.id) {
+              deferredCallouts.push({ b, target, catColor });
+            }
+          }
+
+          if (state.starred.has(b.id)) {
+            const g = document.createElementNS(ns, "g");
+            g.setAttribute("class", "star-dot");
+            const cx = b.box.x + b.box.w - 7;
+            const cy = b.box.y + 7;
+            const c = document.createElementNS(ns, "circle");
+            c.setAttribute("cx", cx);
+            c.setAttribute("cy", cy);
+            c.setAttribute("r", "9");
+            c.setAttribute("fill", "#f59e0b");
+            c.setAttribute("stroke", "#ffffff");
+            c.setAttribute("stroke-width", "2");
+            const t = document.createElementNS(ns, "text");
+            t.setAttribute("x", cx);
+            t.setAttribute("y", cy + 4);
+            t.setAttribute("text-anchor", "middle");
+            t.setAttribute("font-size", "11");
+            t.setAttribute("font-weight", "bold");
+            t.setAttribute("fill", "#ffffff");
+            t.textContent = "★";
+            g.appendChild(c);
+            g.appendChild(t);
+            a.appendChild(g);
+          }
+
+          a.addEventListener("mouseenter", (ev) => showTooltip(b, ev));
+          a.addEventListener("mousemove", (ev) => moveTooltip(ev));
+          a.addEventListener("mouseleave", hideTooltip);
+          a.addEventListener("click", (ev) => {
+            if (state.dragMoved) {
+              ev.preventDefault();
+              return;
+            }
+            if (b.isDoujin) {
+              if (state.clickMode !== "inspect") {
+                window.open(target.url, "_blank", "noopener,noreferrer");
+              }
+              selectBooth(b.id, false, true);
+              return;
+            }
+            selectBooth(b.id, false, true);
+            if (state.clickMode === "inspect") {
+              ev.preventDefault();
+            }
+          });
+
+          el.mapOverlay.appendChild(a);
+        }
+
+        // Render callout cards on top of all pins so nothing ever overlaps a callout
+        for (const item of deferredCallouts) {
+          const cg = document.createElementNS(ns, "g");
+          cg.setAttribute("class", "booth-link doujin");
+          cg.setAttribute("data-callout-for", item.b.id);
+          appendDoujinCallout(cg, item.b, item.target, item.catColor);
+          cg.addEventListener("click", (ev) => {
+            if (ev.target.closest(".doujin-link-row")) return;
+            if (!state.dragMoved) selectBooth(item.b.id, false, true);
+          });
+          el.mapOverlay.appendChild(cg);
+        }
+      }
+
+      function showTooltip(b, ev) {
+        const target = getTargetLink(b);
+        const modeNote =
+          state.clickMode === "inspect"
+            ? (b.isDoujin ? "点击高亮 · 点标签下方 𝕏 跳转" : "点击高亮定位 · 点链接跳转")
+            : `点击跳转 · ${target.label} ↗`;
+        const shortUrl = target.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+        const summary = b.headline || b.desc || "详见官方主页";
+        el.tooltip.innerHTML = `
+          <div class="tt-head">
+            <span class="tt-no">${escapeHtml(b.id)}</span>
+            <span class="tt-hall">${escapeHtml(b.hall)}</span>
+          </div>
+          <div class="tt-name">${escapeHtml(b.name)}</div>
+          <div class="tt-desc">${escapeHtml(summary)}</div>
+          <div class="tt-action">
+            <span class="tt-badge ${target.kind === "special" ? "special" : target.kind === "x" ? "x" : "site"}">${escapeHtml(modeNote)}</span>
+            <span class="tt-url">${escapeHtml(shortUrl)}</span>
+          </div>
+        `;
+        el.tooltip.classList.add("visible");
+        moveTooltip(ev);
+      }
+
+      function moveTooltip(ev) {
+        const pad = 16;
+        const w = el.tooltip.offsetWidth || 280;
+        const h = el.tooltip.offsetHeight || 120;
+        let x = ev.clientX + pad;
+        let y = ev.clientY + pad;
+        if (x + w > window.innerWidth - 10) x = ev.clientX - w - pad;
+        if (y + h > window.innerHeight - 10) y = ev.clientY - h - pad;
+        el.tooltip.style.left = `${Math.max(8, x)}px`;
+        el.tooltip.style.top = `${Math.max(8, y)}px`;
+      }
+
+      function hideTooltip() {
+        el.tooltip.classList.remove("visible");
+      }
+
+      function formatLinkLabel(l, sameKindCount) {
+        if (l.kind === "x") {
+          const m = l.url.match(/(?:x\.com|twitter\.com)\/([^/?#]+)/i);
+          return m ? `@${m[1]}` : l.label;
+        }
+        if (sameKindCount > 1) {
+          try {
+            const u = new URL(l.url);
+            return u.hostname.replace(/^www\./, "");
+          } catch {}
+        }
+        return l.label;
+      }
+
+      function renderLinksHtml(links) {
+        const counts = {};
+        for (const l of links) counts[l.kind] = (counts[l.kind] || 0) + 1;
+        return links
+          .map((l) => {
+            const icon = l.kind === "x" ? "𝕏" : l.kind === "special" ? "★" : "↗";
+            const text = formatLinkLabel(l, counts[l.kind]);
+            return `<a class="link-pill ${l.kind}" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(l.url)}" onclick="event.stopPropagation()">${icon} ${escapeHtml(text)}</a>`;
+          })
+          .join("");
+      }
+
+      function renderDetailCard() {
+        if (!state.selectedId) {
+          el.detailCard.classList.remove("show");
+          el.detailCard.innerHTML = "";
+          return;
+        }
+        const b = DATA.booths.find((x) => x.id === state.selectedId);
+        if (!b) return;
+        const isStarred = state.starred.has(b.id);
+        el.detailCard.classList.add("show");
+        el.detailCard.innerHTML = `
+          <div class="detail-head">
+            <div>
+              <div class="item-badges" style="margin-bottom:4px">
+                <span class="no-badge">${escapeHtml(b.id)}</span>
+                <span class="hall-tag">${escapeHtml(b.hall)}</span>
+                <button class="star-btn ${isStarred ? "active" : ""}" data-star="${b.id}" title="收藏/取消收藏">${isStarred ? "★" : "☆"}</button>
+              </div>
+              <div class="detail-title">${escapeHtml(b.name)}</div>
+            </div>
+            <button class="detail-close" id="detailClose" title="关闭">×</button>
+          </div>
+          ${b.headline ? `<div style="font-size:12px;font-weight:700;color:#1e40af;margin-top:4px">${escapeHtml(b.headline)}</div>` : ""}
+          ${b.desc ? `<div class="detail-desc">${escapeHtml(b.desc)}</div>` : ""}
+          <div class="link-pills">${renderLinksHtml(b.links)}</div>
+        `;
+        el.detailCard.querySelector("#detailClose").addEventListener("click", () => {
+          state.selectedId = null;
+          renderDetailCard();
+          renderMapOverlay();
+          renderSidebarList();
+        });
+        el.detailCard.querySelector("[data-star]").addEventListener("click", () => toggleStar(b.id));
+      }
+
+      function renderSidebarList() {
+        // When user types a search query, search across ALL halls so they never miss a booth in the other hall!
+        const searchingGlobal = Boolean(state.query.trim());
+        const list = getFilteredBooths(searchingGlobal);
+        const scopeLabel = searchingGlobal ? "全展馆检索" : (DATA.maps[state.tab]?.title || "全部");
+
+        let html = `<div class="list-meta"><span>${escapeHtml(scopeLabel)} · 显示 <strong>${list.length}</strong> 家</span><span>点击卡片定位摊位</span></div>`;
+        if (!list.length) {
+          html += `<div style="padding:28px 12px;text-align:center;color:#94a3b8;font-size:13px">没有匹配的摊位，试试更换关键词或切换筛选条件。</div>`;
+        } else {
+          for (const b of list) {
+            const isStarred = state.starred.has(b.id);
+            const isSelected = state.selectedId === b.id;
+            const summary = b.headline || b.desc || "";
+            const catPill = b.category
+              ? `<span class="cat-badge" style="background:${(CAT_COLORS[b.category] || CAT_COLORS["東方Project"]).badge}">${escapeHtml(b.category)}</span>`
+              : "";
+            html += `
+              <div class="booth-item ${isSelected ? "selected" : ""}" data-id="${b.id}">
+                <div class="item-top">
+                  <div class="item-badges">
+                    <span class="no-badge">${escapeHtml(b.id)}</span>
+                    <span class="hall-tag">${escapeHtml(b.hall.replace("ホール", "馆"))}</span>
+                    ${catPill}
+                  </div>
+                  <button class="star-btn ${isStarred ? "active" : ""}" data-star="${b.id}" title="加入必逛清单">${isStarred ? "★" : "☆"}</button>
+                </div>
+                <div class="item-name">${escapeHtml(b.name)}</div>
+                ${summary ? `<div class="item-summary">${escapeHtml(summary)}</div>` : ""}
+                <div class="link-pills">${renderLinksHtml(b.links)}</div>
+              </div>
+            `;
+          }
+        }
+        el.boothList.innerHTML = html;
+
+        el.boothList.querySelectorAll(".booth-item").forEach((node) => {
+          node.addEventListener("click", () => {
+            const id = node.getAttribute("data-id");
+            selectBooth(id, true);
+          });
+        });
+        el.boothList.querySelectorAll("[data-star]").forEach((btn) => {
+          btn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            toggleStar(btn.getAttribute("data-star"));
+          });
+        });
+      }
+
+      function selectBooth(id, shouldFocusMap, shouldScrollList = false) {
+        state.selectedId = id;
+        const b = DATA.booths.find((x) => x.id === id);
+        if (b && shouldFocusMap) {
+          focusBoothOnMap(b);
+        }
+        renderDetailCard();
+        renderMapOverlay();
+        renderSidebarList();
+        if (shouldScrollList) {
+          const item = el.boothList.querySelector(`.booth-item[data-id="${CSS.escape(id)}"]`);
+          if (item) item.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+
+      function toggleStar(id) {
+        if (state.starred.has(id)) {
+          state.starred.delete(id);
+        } else {
+          state.starred.add(id);
+        }
+        saveStars();
+        renderDetailCard();
+        renderMapOverlay();
+        renderSidebarList();
+      }
+
+      function switchTab(tab, refit = true) {
+        state.tab = tab;
+        state.hallSub = "all";
+        if (refit && state.selectedId) {
+          const sel = DATA.booths.find((x) => x.id === state.selectedId);
+          if (!sel || sel.map !== tab) {
+            state.selectedId = null;
+          }
+        }
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-tab") === tab);
+        });
+        if (tab === "overview") {
+          el.workspace.style.display = "none";
+          el.overview.classList.add("active");
+          hideTooltip();
+          return;
+        }
+        el.overview.classList.remove("active");
+        el.workspace.style.display = "flex";
+        renderHallPills();
+        renderDetailCard();
+        renderMapOverlay();
+        renderSidebarList();
+        if (refit) {
+          requestAnimationFrame(fitToStage);
+        }
+      }
+
+      // Event Bindings
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab"), true));
+      });
+
+      el.hallPills.addEventListener("click", (ev) => {
+        const btn = ev.target.closest(".hall-pill");
+        if (!btn) return;
+        state.hallSub = btn.getAttribute("data-hall");
+        renderHallPills();
+        renderMapOverlay();
+        renderSidebarList();
+      });
+
+      el.clickMode.addEventListener("change", () => {
+        state.clickMode = el.clickMode.value;
+        renderMapOverlay();
+        showToast(
+          state.clickMode === "inspect"
+            ? "已切换：点摊位仅定位高亮，点下方链接行跳转"
+            : state.clickMode === "direct"
+            ? "已切换：点击摊位直达特设主页 / X / 官网"
+            : "已切换：点击摊位优先打开官方 X"
+        );
+      });
+
+      el.searchInput.addEventListener("input", () => {
+        state.query = el.searchInput.value;
+        el.searchClear.classList.toggle("show", Boolean(state.query));
+        renderMapOverlay();
+        renderSidebarList();
+      });
+
+      el.searchClear.addEventListener("click", () => {
+        state.query = "";
+        el.searchInput.value = "";
+        el.searchClear.classList.remove("show");
+        renderMapOverlay();
+        renderSidebarList();
+      });
+
+      el.filterChips.addEventListener("click", (ev) => {
+        const chip = ev.target.closest(".chip");
+        if (!chip) return;
+        state.filter = chip.getAttribute("data-filter");
+        el.filterChips.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
+        renderMapOverlay();
+        renderSidebarList();
+      });
+
+      el.exportStars.addEventListener("click", async () => {
+        const starred = DATA.booths.filter((b) => state.starred.has(b.id));
+        if (!starred.length) {
+          showToast("还没有收藏摊位，点击卡片上的 ☆ 即可加入必逛清单");
+          return;
+        }
+        const lines = ["C109 企业摊位必逛清单：", ""];
+        for (const b of starred) {
+          const t = getTargetLink(b);
+          lines.push(`[${b.hall.replace("ホール", "馆")} ${b.id}] ${b.name} — ${t.url}`);
+        }
+        try {
+          await navigator.clipboard.writeText(lines.join("\n"));
+          showToast(`已复制 ${starred.length} 个收藏摊位到剪贴板！`);
+        } catch {
+          showToast("复制失败，请检查浏览器剪贴板权限");
+        }
+      });
+
+      // Zoom & Pan interactions
+      el.zoomIn.addEventListener("click", () => zoomAt(1.25));
+      el.zoomOut.addEventListener("click", () => zoomAt(0.8));
+      el.zoomFit.addEventListener("click", fitToStage);
+
+      el.stageWrap.addEventListener("wheel", (ev) => {
+        ev.preventDefault();
+        const factor = ev.deltaY < 0 ? 1.14 : 0.88;
+        zoomAt(factor, ev.clientX, ev.clientY);
+      }, { passive: false });
+
+      el.stageWrap.addEventListener("pointerdown", (ev) => {
+        if (ev.button !== 0) return;
+        if (ev.target.closest(".map-hud-top") || ev.target.closest(".zoom-controls")) return;
+        state.dragging = true;
+        state.dragMoved = false;
+        state.dragStartX = ev.clientX;
+        state.dragStartY = ev.clientY;
+        state.startTx = state.tx;
+        state.startTy = state.ty;
+        el.stageWrap.classList.add("panning");
+      });
+
+      window.addEventListener("pointermove", (ev) => {
+        if (!state.dragging) return;
+        const dx = ev.clientX - state.dragStartX;
+        const dy = ev.clientY - state.dragStartY;
+        if (Math.hypot(dx, dy) > 6) {
+          state.dragMoved = true;
+          hideTooltip();
+        }
+        if (state.dragMoved) {
+          state.tx = state.startTx + dx;
+          state.ty = state.startTy + dy;
+          applyTransform();
+        }
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (!state.dragging) return;
+        state.dragging = false;
+        el.stageWrap.classList.remove("panning");
+        setTimeout(() => { state.dragMoved = false; }, 40);
+      });
+
+      window.addEventListener("resize", () => {
+        if (state.tab !== "overview") fitToStage();
+      });
+
+      // Init
+      document.querySelectorAll("[data-tab-count]").forEach((badge) => {
+        const tabId = badge.getAttribute("data-tab-count");
+        badge.textContent = DATA.booths.filter((b) => b.map === tabId).length;
+      });
+      saveStars();
+      switchTab("west", true);
+    })();
+  </script>
+</body>
+</html>

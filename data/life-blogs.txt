@@ -1,3 +1,4 @@
 2026-12-03 | 2026美国各县市消费税地图 | 已完成
 2026-12-05 | 照片相框添加工具 | 已完成 | PhotoAlbum/
 2026-12-11 | 索尼 Picture Profile 配置参考 | 编写中 | blogs/PictureProfileSettings.html
+2026-12-24 | C109Day2场地图 | 已完成 | blogs/c109-day2-map.html
