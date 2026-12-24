@@ -4074,10 +4074,10 @@ window.C109_DATA = {
       "map": "east7",
       "isDoujin": true,
       "category": "東方Project",
-      "name": "ひゅらさん",
-      "shortLabel": "東7 B-15ab · ひゅらさん",
-      "headline": "Day 2（12/30 水）東7 B-15ab · 東方Project",
-      "desc": "ひゅらさん（@hyura3）。Day 2 东7馆 B-15ab 久违的东方 Project 参展（注：Day 1 东7 A-21ab 为原神）。",
+      "name": "ひゅらさん / くれ〜ぷ（ZINFANDEL）",
+      "shortLabel": "東7 B-15ab · ひゅらさん/くれ〜ぷ",
+      "headline": "Day 2（12/30 水）東7 B-15ab · 東方Project（合摊）",
+      "desc": "ひゅらさん（@hyura3）与 くれ〜ぷ（@crerp）合摊「ZINFANDEL」。蕾米莉亚单恋系列总集篇 + 既刊再版（注：Day 1 东7 A-21ab 为原神）。",
       "box": {
         "x": 998,
         "y": 413,
@@ -4087,6 +4087,11 @@ window.C109_DATA = {
       "links": [
         {
           "url": "https://x.com/hyura3",
+          "kind": "x",
+          "label": "官方 X"
+        },
+        {
+          "url": "https://x.com/crerp",
           "kind": "x",
           "label": "官方 X"
         }
@@ -4787,7 +4792,7 @@ window.C109_DATA = {
       "box": {
         "x": 175,
         "y": 750,
-        "w": 19,
+        "w": 10,
         "h": 16
       },
       "links": [
@@ -4864,6 +4869,818 @@ window.C109_DATA = {
         "dx": -340,
         "dy": -90
       }
+    },
+    {
+      "id": "東7-A04ab",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "東方Project",
+      "name": "めいど🥖",
+      "shortLabel": "東7 A-04ab · めいど",
+      "headline": "Day 2（12/30 水）東7 A-04ab · 東方Project（壁摊 2 连）",
+      "desc": "めいど（@dokuboumeido）。C109 2日目 东7馆壁摊 A-04ab（紧邻 A-05ab 玲瓏のHydrangea）。",
+      "box": {
+        "x": 779,
+        "y": 1163,
+        "w": 26,
+        "h": 27
+      },
+      "links": [
+        {
+          "url": "https://x.com/dokuboumeido",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/dokuboumeido",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/dokuboumeido",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-B13ab",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "東方Project",
+      "name": "シロガネヒナ*（MILK BAR*）",
+      "shortLabel": "東7 B-13ab · MILK BAR*",
+      "headline": "Day 2（12/30 水）東7 B-13ab · 東方Project（红魔馆/恋恋/芙兰）",
+      "desc": "シロガネヒナ*（@milky17s），社团「MILK BAR*」。红魔馆、古明地恋、芙兰朵露全新亚克力立牌及周边。",
+      "box": {
+        "x": 998,
+        "y": 448,
+        "w": 20,
+        "h": 18
+      },
+      "links": [
+        {
+          "url": "https://x.com/milky17s",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/milky17s",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/milky17s",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-B31b",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "東方Project",
+      "name": "どもこ（＠Ｌｉｆｅ）",
+      "shortLabel": "東7 B-31b · どもこ",
+      "headline": "Day 2（12/30 水）東7 B-31b · 東方Project",
+      "desc": "どもこ（@d0m0c0），社团「＠Ｌｉｆｅ」。东方 Project 参展，当日现场接受先到先得色纸点图（1枚3000円）。",
+      "box": {
+        "x": 977,
+        "y": 362,
+        "w": 21,
+        "h": 17
+      },
+      "links": [
+        {
+          "url": "https://x.com/d0m0c0",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/d0m0c0",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/d0m0c0",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-B36b",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "東方Project",
+      "name": "藤乃かごめ（Gensou Sect）",
+      "shortLabel": "東7 B-36b · 藤乃かごめ",
+      "headline": "Day 2（12/30 水）東7 B-36b · 東方Project（三魔女新画集）",
+      "desc": "藤乃かごめ（@kgmmmm），社团「Gensou Sect」。三魔女新画集、新刊套装、手绘原画与色纸。",
+      "box": {
+        "x": 977,
+        "y": 448,
+        "w": 21,
+        "h": 18
+      },
+      "links": [
+        {
+          "url": "https://x.com/kgmmmm",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/kgmmmm",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/kgmmmm",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-C10b",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "東方Project",
+      "name": "でる太",
+      "shortLabel": "東7 C-10b · でる太",
+      "headline": "Day 2（12/30 水）東7 C-10b · 東方Project",
+      "desc": "でる太（@dmlantan）。C109 2日目 东7馆 C-10b 参展。",
+      "box": {
+        "x": 939,
+        "y": 551,
+        "w": 21,
+        "h": 17
+      },
+      "links": [
+        {
+          "url": "https://x.com/dmlantan",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/dmlantan",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/dmlantan",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-E32a",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "東方Project",
+      "name": "東方紫染桜（大学東方）",
+      "shortLabel": "東7 E-32a · 東方紫染桜",
+      "headline": "Day 2（12/30 水）東7 E-32a · 大学東方机关志",
+      "desc": "東方紫染桜（@touhou_oua）。关东首次颁布机关志《紫桜~ジャカランダ~vol.3》及全套优惠组合。",
+      "box": {
+        "x": 800,
+        "y": 379,
+        "w": 20,
+        "h": 17
+      },
+      "links": [
+        {
+          "url": "https://x.com/touhou_oua",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/touhou_oua",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/touhou_oua",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-E38b",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "東方Project",
+      "name": "更紗灯弾",
+      "shortLabel": "東7 E-38b · 更紗灯弾",
+      "headline": "Day 2（12/30 水）東7 E-38b · 東方Project 插画集",
+      "desc": "更紗灯弾（@dansarasado）。首次 Comiket 参展，东方主题插画集。",
+      "box": {
+        "x": 800,
+        "y": 533,
+        "w": 20,
+        "h": 18
+      },
+      "links": [
+        {
+          "url": "https://x.com/dansarasado",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/dansarasado",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/dansarasado",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-Q18ab",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "東方Project",
+      "name": "m4go（東方生活教導団）",
+      "shortLabel": "東7 Q-18ab · 東方生活教導団",
+      "headline": "Day 2（12/30 水）東7 Q-18ab · 東方Project 周边",
+      "desc": "m4go（@_m4go_），社团「東方生活教導団」（紧邻 Q-19a 月読神社）。各类东方周边及特价移动电源（4000円）。",
+      "box": {
+        "x": 679,
+        "y": 863,
+        "w": 20,
+        "h": 17
+      },
+      "links": [
+        {
+          "url": "https://x.com/_m4go_",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/_m4go_",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/_m4go_",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-J19b",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "虚拟歌手",
+      "name": "FullMoon（月面終末観測所）",
+      "shortLabel": "東7 J-19b · FullMoon",
+      "headline": "Day 2（12/30 水）東7 J-19b · UTAU / 同人音乐",
+      "desc": "FullMoon（@FullMoon_ruro），社团「月面終末観測所」。UTAU / 同人音乐新作专辑《Fumica》与多张旧谱。",
+      "box": {
+        "x": 470,
+        "y": 345,
+        "w": 20,
+        "h": 17
+      },
+      "links": [
+        {
+          "url": "https://x.com/FullMoon_ruro",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/FullMoon_ruro",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/FullMoon_ruro",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-K21b",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "虚拟歌手",
+      "name": "はなぴーちゃん（はなぴーちゃんデス！）",
+      "shortLabel": "東7 K-21b · はなぴーちゃん",
+      "headline": "Day 2（12/30 水）東7 K-21b · 数字 / 音乐区",
+      "desc": "はなぴーちゃん（@Hanapychan_39），社团「はなぴーちゃんデス！」。购入者限定前 3 名接受现场签绘。",
+      "box": {
+        "x": 408,
+        "y": 311,
+        "w": 21,
+        "h": 17
+      },
+      "links": [
+        {
+          "url": "https://x.com/Hanapychan_39",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/Hanapychan_39",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/Hanapychan_39",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-L06b",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "虚拟歌手",
+      "name": "Cage",
+      "shortLabel": "東7 L-06b · Cage（结月缘）",
+      "headline": "Day 2（12/30 水）東7 L-06b · 結月ゆかり・紲星あかり / VOICEROID",
+      "desc": "Cage（@Cage__89）。结月缘・绁星灯 / VOICEROID 创作者，C109 2日目 东7馆 L-06b。",
+      "box": {
+        "x": 345,
+        "y": 619,
+        "w": 21,
+        "h": 17
+      },
+      "links": [
+        {
+          "url": "https://x.com/Cage__89",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/Cage__89",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/Cage__89",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-L22a",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "虚拟歌手",
+      "name": "月下推敲",
+      "shortLabel": "東7 L-22a · 月下推敲",
+      "headline": "Day 2（12/30 水）東7 L-22a · UTAU",
+      "desc": "月下推敲（@moon_ganbar）。UTAU 圈创作者，C109 2日目 东7馆 L-22a。",
+      "box": {
+        "x": 345,
+        "y": 294,
+        "w": 21,
+        "h": 17
+      },
+      "links": [
+        {
+          "url": "https://x.com/moon_ganbar",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/moon_ganbar",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/moon_ganbar",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-L33ab",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "虚拟歌手",
+      "name": "ひごくま",
+      "shortLabel": "東7 L-33ab · ひごくま",
+      "headline": "Day 2（12/30 水）東7 L-33ab · 东 7 L 区（2 连摊）",
+      "desc": "ひごくま（@hgkm2317）。C109 2日目 东7馆 L-33ab 2连摊，已发布暂定版お品書き。",
+      "box": {
+        "x": 325,
+        "y": 396,
+        "w": 20,
+        "h": 17
+      },
+      "links": [
+        {
+          "url": "https://x.com/hgkm2317",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/hgkm2317",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/hgkm2317",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-L34b",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "虚拟歌手",
+      "name": "ジム（Who inside）",
+      "shortLabel": "東7 L-34b · ジム",
+      "headline": "Day 2（12/30 水）東7 L-34b · 东 7 L 区",
+      "desc": "ジム / Who inside（@whiteautumnsiki）。C109 2日目 东7馆 L-34b（紧邻 L-33ab）。",
+      "box": {
+        "x": 325,
+        "y": 413,
+        "w": 20,
+        "h": 17
+      },
+      "links": [
+        {
+          "url": "https://x.com/whiteautumnsiki",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/whiteautumnsiki",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/whiteautumnsiki",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-O09a",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "同人软件",
+      "name": "みやび",
+      "shortLabel": "東7 O-09a · みやび",
+      "headline": "Day 2（12/30 水）東7 O-09a · 东 7 馆",
+      "desc": "みやび（@miyavin_arceus）。C109 2日目 东7馆 O-09a 参展。",
+      "box": {
+        "x": 820,
+        "y": 829,
+        "w": 21,
+        "h": 17
+      },
+      "links": [
+        {
+          "url": "https://x.com/miyavin_arceus",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/miyavin_arceus",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/miyavin_arceus",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-S01ab",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "同人软件",
+      "name": "Re:f!ne（MUGnet）",
+      "shortLabel": "東7 S-01ab · MUGnet",
+      "headline": "Day 2（12/30 水）東7 S-01ab · 同人游戏（2 连摊）",
+      "desc": "Re:f!ne（@ao_sou_san），社团「MUGnet」。旧作《梵天世界の壊し方》《Journey to die》及 C110 新作《ATONER》体验版。",
+      "box": {
+        "x": 552,
+        "y": 1198,
+        "w": 21,
+        "h": 17
+      },
+      "links": [
+        {
+          "url": "https://x.com/ao_sou_san",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/ao_sou_san",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/ao_sou_san",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-S26b",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "同人软件",
+      "name": "ディアソフトウェア",
+      "shortLabel": "東7 S-26b · ディアソフトウェア",
+      "headline": "Day 2（12/30 水）東7 S-26b · 同人 Galgame / 视觉小说",
+      "desc": "ディアソフトウェア（@DearSoftware）。王道恋爱视觉小说同人游戏《ビタースイート・メモリー》及周边。",
+      "box": {
+        "x": 532,
+        "y": 812,
+        "w": 20,
+        "h": 17
+      },
+      "links": [
+        {
+          "url": "https://x.com/DearSoftware",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/DearSoftware",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/DearSoftware",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-U46a",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "同人软件",
+      "name": "いろきゅう",
+      "shortLabel": "東7 U-46a · いろきゅう",
+      "headline": "Day 2（12/30 水）東7 U-46a · 同人软件区",
+      "desc": "いろきゅう（@ir9）。C109 2日目 东7馆 U-46a 参展。",
+      "box": {
+        "x": 387,
+        "y": 1180,
+        "w": 21,
+        "h": 17
+      },
+      "links": [
+        {
+          "url": "https://x.com/ir9",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/ir9",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/ir9",
+      "specialUrl": ""
+    },
+    {
+      "id": "西2-せ08b",
+      "hall": "西2ホール",
+      "map": "west12",
+      "isDoujin": true,
+      "category": "虚拟歌手",
+      "name": "シルア（しるあんこ）",
+      "shortLabel": "西2 せ-08b · しるあんこ（神椿）",
+      "headline": "Day 2（12/30 水）西2 せ-08b · 神椿（KAMITSUBAKI）",
+      "desc": "シルア（@sirua_461），社团「しるあんこ」。神椿主题 A4 全彩插画集新刊及挂画。",
+      "box": {
+        "x": 1383,
+        "y": 323,
+        "w": 24,
+        "h": 17
+      },
+      "links": [
+        {
+          "url": "https://x.com/sirua_461",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/sirua_461",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/sirua_461",
+      "specialUrl": ""
+    },
+    {
+      "id": "西2-せ13a",
+      "hall": "西2ホール",
+      "map": "west12",
+      "isDoujin": true,
+      "category": "虚拟歌手",
+      "name": "シルクのカーテン",
+      "shortLabel": "西2 せ-13a · シルクのカーテン（神椿）",
+      "headline": "Day 2（12/30 水）西2 せ-13a · 神椿岛（KAMITSUBAKI）",
+      "desc": "シルクのカーテン（@den_panton）。C109 2日目 西2馆 神椿岛 せ-13a 参展。",
+      "box": {
+        "x": 1383,
+        "y": 239,
+        "w": 24,
+        "h": 17
+      },
+      "links": [
+        {
+          "url": "https://x.com/den_panton",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/den_panton",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/den_panton",
+      "specialUrl": ""
+    },
+    {
+      "id": "東1-エ11b",
+      "hall": "東1ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "音乐企划",
+      "name": "しゃま",
+      "shortLabel": "東1 エ-11b · しゃま",
+      "headline": "Day 2（12/30 水）東1 エ-11b · 动画 / 上低音号圈",
+      "desc": "しゃま（@WxcD721L1j5418）。C109 2日目 东1馆 エ-11b 参展。",
+      "box": {
+        "x": 1827,
+        "y": 748,
+        "w": 19,
+        "h": 15
+      },
+      "links": [
+        {
+          "url": "https://x.com/WxcD721L1j5418",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/WxcD721L1j5418",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/WxcD721L1j5418",
+      "specialUrl": ""
+    },
+    {
+      "id": "東3-ア76b",
+      "hall": "東3ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "音乐企划",
+      "name": "猫間ことみつ（ねこまや）",
+      "shortLabel": "東3 ア-76b · ねこまや（壁摊）",
+      "headline": "Day 2（12/30 水）東3 ア-76b · 孤独摇滚！（壁摊）",
+      "desc": "猫間ことみつ（@nekoma3），社团「ねこまや」。东3壁摊：《孤独摇滚！》总集篇《Bocchi the Roundup!》等新刊。",
+      "box": {
+        "x": 96,
+        "y": 428,
+        "w": 14,
+        "h": 18
+      },
+      "links": [
+        {
+          "url": "https://x.com/nekoma3",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/nekoma3",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/nekoma3",
+      "specialUrl": ""
+    },
+    {
+      "id": "東3-ホ10b",
+      "hall": "東3ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "音乐企划",
+      "name": "昼あんどんちゃん",
+      "shortLabel": "東3 ホ-10b · 昼あんどんちゃん",
+      "headline": "Day 2（12/30 水）東3 ホ-10b · 吹响吧！上低音号",
+      "desc": "昼あんどんちゃん（@yumeandon58）。《吹响吧！上低音号》26 人新刊合志《俺たちの井上順菜3》（紧邻 ホ-06a）。",
+      "box": {
+        "x": 532,
+        "y": 764,
+        "w": 19,
+        "h": 16
+      },
+      "links": [
+        {
+          "url": "https://x.com/yumeandon58",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/yumeandon58",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/yumeandon58",
+      "specialUrl": ""
+    },
+    {
+      "id": "東3-ヘ58a",
+      "hall": "東3ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "音乐企划",
+      "name": "たかぴん。",
+      "shortLabel": "東3 ヘ-58a · たかぴん。",
+      "headline": "Day 2（12/30 水）東3 ヘ-58a · 吹响吧！上低音号 最终乐章",
+      "desc": "たかぴん。（@takapin28103939）。《吹响吧！上低音号 最终乐章》（黑江真由等）参展。",
+      "box": {
+        "x": 556,
+        "y": 890,
+        "w": 19,
+        "h": 15
+      },
+      "links": [
+        {
+          "url": "https://x.com/takapin28103939",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/takapin28103939",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/takapin28103939",
+      "specialUrl": ""
+    },
+    {
+      "id": "東3-モ55a",
+      "hall": "東3ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "音乐企划",
+      "name": "ToTo",
+      "shortLabel": "東3 モ-55a · ToTo",
+      "headline": "Day 2（12/30 水）東3 モ-55a · 孤独摇滚！（ぼざろ）",
+      "desc": "ToTo（@toto_6w）。C109 2日目 东3馆 モ-55a《孤独摇滚！》参展。",
+      "box": {
+        "x": 294,
+        "y": 845,
+        "w": 19,
+        "h": 15
+      },
+      "links": [
+        {
+          "url": "https://x.com/toto_6w",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/toto_6w",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/toto_6w",
+      "specialUrl": ""
+    },
+    {
+      "id": "東3-ユ11b",
+      "hall": "東3ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "音乐企划",
+      "name": "はま",
+      "shortLabel": "東3 ユ-11b · はま",
+      "headline": "Day 2（12/30 水）東3 ユ-11b · 孤独摇滚！（ぼざろ）",
+      "desc": "はま（@2_netcat）。C109 2日目 东3馆 ユ-11b《孤独摇滚！》（紧邻 ユ-11a ちょぴ）。",
+      "box": {
+        "x": 185,
+        "y": 750,
+        "w": 10,
+        "h": 16
+      },
+      "links": [
+        {
+          "url": "https://x.com/2_netcat",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/2_netcat",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/2_netcat",
+      "specialUrl": ""
+    },
+    {
+      "id": "東3-ユ24b",
+      "hall": "東3ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "音乐企划",
+      "name": "S.Watanabe",
+      "shortLabel": "東3 ユ-24b · S.Watanabe",
+      "headline": "Day 2（12/30 水）東3 ユ-24b · 孤独摇滚！（ぼざろ）",
+      "desc": "S.Watanabe（@SWatanabe_yo）。《孤独摇滚！》二次创作同人小说/同人志。",
+      "box": {
+        "x": 174,
+        "y": 419,
+        "w": 19,
+        "h": 16
+      },
+      "links": [
+        {
+          "url": "https://x.com/SWatanabe_yo",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/SWatanabe_yo",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/SWatanabe_yo",
+      "specialUrl": ""
+    },
+    {
+      "id": "東3-ユ38b",
+      "hall": "東3ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "音乐企划",
+      "name": "宮永オサ",
+      "shortLabel": "東3 ユ-38b · 宮永オサ",
+      "headline": "Day 2（12/30 水）東3 ユ-38b · 孤独摇滚！（ぼざろ）",
+      "desc": "宮永オサ（@miyanagarod）。C109 2日目 东3馆 ユ-38b《孤独摇滚！》参展。",
+      "box": {
+        "x": 156,
+        "y": 575,
+        "w": 19,
+        "h": 16
+      },
+      "links": [
+        {
+          "url": "https://x.com/miyanagarod",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/miyanagarod",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/miyanagarod",
+      "specialUrl": ""
     }
   ]
 };
