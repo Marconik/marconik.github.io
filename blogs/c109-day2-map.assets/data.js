@@ -4701,7 +4701,7 @@ window.C109_DATA = {
       "name": "えむぽん（光と魔法工房）",
       "shortLabel": "東1 ウ-52a · えむぽん",
       "headline": "Day 2（12/30 水）東1 ウ-52a · Girls Band Cry（ガルクラ）",
-      "desc": "えむぽん（@mpon_），社团「光と魔法工房」。《Girls Band Cry》仁菜×昴 / 仁菜×雏同人漫画。",
+      "desc": "えむぽん（@mpon_），社团「光と魔法工房」。《Girls Band Cry》仁菜×昴 / 仁菜×雏同人漫画。（同时参展『超かぐや姫！』相关作品）",
       "box": {
         "x": 1853,
         "y": 779,
@@ -5680,6 +5680,939 @@ window.C109_DATA = {
       "primaryKind": "x",
       "primaryLabel": "官方 X",
       "xUrl": "https://x.com/miyanagarod",
+      "specialUrl": ""
+    },
+    {
+      "id": "東1-ア08ab",
+      "hall": "東1ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "超かぐや姫！",
+      "name": "GUNP",
+      "shortLabel": "東1 ア-08ab · GUNP",
+      "headline": "Day 2（12/30 水）東1 ア-08ab · 超かぐや姫！（壁摊 2 连）",
+      "desc": "GUNP（@gunp_m）。东 1 馆壁摊 2 连，第 5 本『超かぐや姫！』新刊《Full Moon Hit Parade》（B5 / 800円）。",
+      "box": {
+        "x": 1968,
+        "y": 768,
+        "w": 14,
+        "h": 19
+      },
+      "links": [
+        {
+          "url": "https://x.com/gunp_m",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/gunp_m",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/gunp_m",
+      "specialUrl": ""
+    },
+    {
+      "id": "東1-ア13ab",
+      "hall": "東1ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "超かぐや姫！",
+      "name": "五月雨葉月（LiliumCasablanca）",
+      "shortLabel": "東1 ア-13ab · 五月雨葉月",
+      "headline": "Day 2（12/30 水）東1 ア-13ab · 超かぐや姫！（壁摊 2 连）",
+      "desc": "五月雨葉月 / LiliumCasablanca（@Samidare_Haduki）。东 1 馆壁摊 2 连，百合合志《Happy Pancakes 2》《Ex-School Stories》。",
+      "box": {
+        "x": 1968,
+        "y": 591,
+        "w": 14,
+        "h": 19
+      },
+      "links": [
+        {
+          "url": "https://x.com/Samidare_Haduki",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/Samidare_Haduki",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/Samidare_Haduki",
+      "specialUrl": ""
+    },
+    {
+      "id": "東1-イ12a",
+      "hall": "東1ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "超かぐや姫！",
+      "name": "珍譜堂",
+      "shortLabel": "東1 イ-12a · 珍譜堂",
+      "headline": "Day 2（12/30 水）東1 イ-12a · 超かぐや姫！",
+      "desc": "珍譜堂（@chinpudo）。『超かぐや姫！』新刊（200円，989赞）。",
+      "box": {
+        "x": 1916,
+        "y": 735,
+        "w": 19,
+        "h": 15
+      },
+      "links": [
+        {
+          "url": "https://x.com/chinpudo",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/chinpudo",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/chinpudo",
+      "specialUrl": ""
+    },
+    {
+      "id": "東1-イ14ab",
+      "hall": "東1ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "超かぐや姫！",
+      "name": "春美",
+      "shortLabel": "東1 イ-14ab · 春美",
+      "headline": "Day 2（12/30 水）東1 イ-14ab · 超かぐや姫！（2 连摊）",
+      "desc": "春美（@Harumi_77162）。新刊《みんなずっと一緒に！》（500円；注：Day 3 西 2 せ-09a 为原创）。",
+      "box": {
+        "x": 1916,
+        "y": 590,
+        "w": 19,
+        "h": 15
+      },
+      "links": [
+        {
+          "url": "https://x.com/Harumi_77162",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/Harumi_77162",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/Harumi_77162",
+      "specialUrl": ""
+    },
+    {
+      "id": "東1-イ16a",
+      "hall": "東1ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "超かぐや姫！",
+      "name": "ひろさきたま（Tama-Kuwagata Valley）",
+      "shortLabel": "東1 イ-16a · ひろさきたま",
+      "headline": "Day 2（12/30 水）東1 イ-16a · 超かぐや姫！画集",
+      "desc": "ひろさきたま / Tama-Kuwagata Valley（@hirohiro1500sa）。『超かぐや姫！』画集新刊（500円）+ 赛马娘既刊。",
+      "box": {
+        "x": 1916,
+        "y": 559,
+        "w": 19,
+        "h": 15
+      },
+      "links": [
+        {
+          "url": "https://x.com/hirohiro1500sa",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/hirohiro1500sa",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/hirohiro1500sa",
+      "specialUrl": ""
+    },
+    {
+      "id": "東1-イ24b",
+      "hall": "東1ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "超かぐや姫！",
+      "name": "わたがし☕かかお（Watagashi）",
+      "shortLabel": "東1 イ-24b · Watagashi",
+      "headline": "Day 2（12/30 水）東1 イ-24b · 超かぐや姫！16人全彩合志",
+      "desc": "わたがし☕かかお / Watagashi（@wa_ta_ga_shi）。16 人全彩合志《YaoYoro~! 2》。",
+      "box": {
+        "x": 1916,
+        "y": 418,
+        "w": 19,
+        "h": 15
+      },
+      "links": [
+        {
+          "url": "https://x.com/wa_ta_ga_shi",
+          "kind": "x",
+          "label": "官方 X"
+        },
+        {
+          "url": "https://watagashi.net",
+          "kind": "site",
+          "label": "社团主页"
+        }
+      ],
+      "primaryUrl": "https://x.com/wa_ta_ga_shi",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/wa_ta_ga_shi",
+      "specialUrl": ""
+    },
+    {
+      "id": "東1-ウ07b",
+      "hall": "東1ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "超かぐや姫！",
+      "name": "TAiGA/空洞",
+      "shortLabel": "東1 ウ-07b · TAiGA/空洞",
+      "headline": "Day 2（12/30 水）東1 ウ-07b · 超かぐや姫！双封面画集",
+      "desc": "TAiGA/空洞（@T_DiS_62）。超热门双封面画集《Sweet Moon》（2.1 万赞）。",
+      "box": {
+        "x": 1871,
+        "y": 829,
+        "w": 18,
+        "h": 16
+      },
+      "links": [
+        {
+          "url": "https://x.com/T_DiS_62",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/T_DiS_62",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/T_DiS_62",
+      "specialUrl": ""
+    },
+    {
+      "id": "東1-ウ08b",
+      "hall": "東1ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "超かぐや姫！",
+      "name": "名波なば（Maid 99 Percent）",
+      "shortLabel": "東1 ウ-08b · 名波なば",
+      "headline": "Day 2（12/30 水）東1 ウ-08b · 超かぐや姫！",
+      "desc": "名波なば / Maid 99 Percent（@_nnmnb_）。『超かぐや姫！』新刊 + 既刊孤独摇滚等。",
+      "box": {
+        "x": 1871,
+        "y": 796,
+        "w": 18,
+        "h": 15
+      },
+      "links": [
+        {
+          "url": "https://x.com/_nnmnb_",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/_nnmnb_",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/_nnmnb_",
+      "specialUrl": ""
+    },
+    {
+      "id": "東1-ウ10a",
+      "hall": "東1ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "超かぐや姫！",
+      "name": "クレシェンド（Crescendo）",
+      "shortLabel": "東1 ウ-10a · クレシェンド",
+      "headline": "Day 2（12/30 水）東1 ウ-10a · 超かぐや姫！",
+      "desc": "クレシェンド / Crescendo（@cresc_info）。『超かぐや姫！』新刊参展。",
+      "box": {
+        "x": 1871,
+        "y": 765,
+        "w": 18,
+        "h": 15
+      },
+      "links": [
+        {
+          "url": "https://x.com/cresc_info",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/cresc_info",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/cresc_info",
+      "specialUrl": ""
+    },
+    {
+      "id": "東1-ウ33a",
+      "hall": "東1ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "超かぐや姫！",
+      "name": "髙橋つん（午後の天然水）",
+      "shortLabel": "東1 ウ-33a · 髙橋つん",
+      "headline": "Day 2（12/30 水）東1 ウ-33a · 超かぐや姫！",
+      "desc": "髙橋つん / 午後の天然水（@tsundeleon）。新刊《The IroP Showdown Championship》（B5 / 24p / 500円）。",
+      "box": {
+        "x": 1853,
+        "y": 418,
+        "w": 18,
+        "h": 15
+      },
+      "links": [
+        {
+          "url": "https://x.com/tsundeleon",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/tsundeleon",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/tsundeleon",
+      "specialUrl": ""
+    },
+    {
+      "id": "東1-ウ56b",
+      "hall": "東1ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "超かぐや姫！",
+      "name": "てりむく（文鳥屋敷）",
+      "shortLabel": "東1 ウ-56b · てりむく",
+      "headline": "Day 2（12/30 水）東1 ウ-56b · 超かぐや姫！",
+      "desc": "てりむく / 文鳥屋敷（@teri69tan）。新刊《Sharing the Cute》（B5 / 24p，520赞）。",
+      "box": {
+        "x": 1853,
+        "y": 860,
+        "w": 18,
+        "h": 15
+      },
+      "links": [
+        {
+          "url": "https://x.com/teri69tan",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/teri69tan",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/teri69tan",
+      "specialUrl": ""
+    },
+    {
+      "id": "東1-エ20a",
+      "hall": "東1ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "超かぐや姫！",
+      "name": "伊豆葉/いずP（Izu Islands）",
+      "shortLabel": "東1 エ-20a · 伊豆葉",
+      "headline": "Day 2（12/30 水）東1 エ-20a · 超かぐや姫！",
+      "desc": "伊豆葉 / いずP / Izu Islands（@IzunoUta）。新刊《Re:Re: 超かぐや姫！》（A5 / 44p / 1000円）。",
+      "box": {
+        "x": 1826,
+        "y": 559,
+        "w": 18,
+        "h": 15
+      },
+      "links": [
+        {
+          "url": "https://x.com/IzunoUta",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/IzunoUta",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/IzunoUta",
+      "specialUrl": ""
+    },
+    {
+      "id": "東1-ケ54b",
+      "hall": "東1ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "超かぐや姫！",
+      "name": "アニメ統計",
+      "shortLabel": "東1 ケ-54b · アニメ統計",
+      "headline": "Day 2（12/30 水）東1 ケ-54b · 超かぐや姫！数据分析本",
+      "desc": "アニメ統計（@anime_tokei）。数据科学分析本《もっと！データで見る 超かぐや姫！》。",
+      "box": {
+        "x": 1557,
+        "y": 829,
+        "w": 19,
+        "h": 16
+      },
+      "links": [
+        {
+          "url": "https://x.com/anime_tokei",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/anime_tokei",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/anime_tokei",
+      "specialUrl": ""
+    },
+    {
+      "id": "東1-オ06b",
+      "hall": "東1ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "音乐企划",
+      "name": "ZTT⭐︎残業後ティータイム",
+      "shortLabel": "東1 オ-06b · ZTT（GBC）",
+      "headline": "Day 2（12/30 水）東1 オ-06b · 哭泣少女乐队（GBC）",
+      "desc": "ZTT⭐︎残業後ティータイム（@ZTTzangyogo）。紧邻 オ-07b Noir🎸，仁菜 LED 招牌磁贴周边等（ガールズバンドクライ / ガルクラ）。",
+      "box": {
+        "x": 1779,
+        "y": 845,
+        "w": 18,
+        "h": 15
+      },
+      "links": [
+        {
+          "url": "https://x.com/ZTTzangyogo",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/ZTTzangyogo",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/ZTTzangyogo",
+      "specialUrl": ""
+    },
+    {
+      "id": "東1-ケ34a",
+      "hall": "東1ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "音乐企划",
+      "name": "あにざん会",
+      "shortLabel": "東1 ケ-34a · あにざん会（GBC）",
+      "headline": "Day 2（12/30 水）東1 ケ-34a · 哭泣少女乐队圣地巡礼本",
+      "desc": "あにざん会（@anizankai）。《Girls Band Cry / ガールズバンドクライ》动画圣地巡礼指南本。",
+      "box": {
+        "x": 1557,
+        "y": 433,
+        "w": 19,
+        "h": 15
+      },
+      "links": [
+        {
+          "url": "https://x.com/anizankai",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/anizankai",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/anizankai",
+      "specialUrl": ""
+    },
+    {
+      "id": "西1-な27b",
+      "hall": "西1ホール",
+      "map": "west12",
+      "isDoujin": true,
+      "category": "Cosplay",
+      "name": "K",
+      "shortLabel": "西1 な-27b · K（Roselia）",
+      "headline": "Day 2（12/30 水）西1 な-27b · BanG Dream! Roselia 白金燐子 Cosplay",
+      "desc": "K（@KGK_yokosuka）。BanG Dream!（バンドリ）Roselia 白金燐子 Cosplay 写真集（R15，A4 / 48p / 2000円；紧邻 西 1 な-26a KAPI）。",
+      "box": {
+        "x": 676,
+        "y": 466,
+        "w": 24,
+        "h": 18
+      },
+      "links": [
+        {
+          "url": "https://x.com/KGK_yokosuka",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/KGK_yokosuka",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/KGK_yokosuka",
+      "specialUrl": ""
+    },
+    {
+      "id": "東1-コ01b",
+      "hall": "東1ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "音乐企划",
+      "name": "そる/Solar-day",
+      "shortLabel": "東1 コ-01b · Solar-day",
+      "headline": "Day 2（12/30 水）東1 コ-01b · 动画音乐评论（Ave Mujica / MyGO!!!!!）",
+      "desc": "そる / Solar-day（@yadralos）。新刊《これからのアニソンのために話をしよう '26》（涵盖 BanG Dream! / Ave Mujica / MyGO!!!!! / 夢限大みゅーたいぷ / 結束バンド / Aqours / LiSA / ReoNa 等）。",
+      "box": {
+        "x": 1533,
+        "y": 921,
+        "w": 18,
+        "h": 15
+      },
+      "links": [
+        {
+          "url": "https://x.com/yadralos",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/yadralos",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/yadralos",
+      "specialUrl": ""
+    },
+    {
+      "id": "東1-カ44b",
+      "hall": "東1ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "音乐企划",
+      "name": "じゅらるみん",
+      "shortLabel": "東1 カ-44b · じゅらるみん",
+      "headline": "Day 2（12/30 水）東1 カ-44b · バンドリ / 乐队系",
+      "desc": "じゅらるみん（@mario_bd_gtr）。Day 2 东 1 馆 カ-44b（BanG Dream! / バンドリ / 乐队系创作者）。",
+      "box": {
+        "x": 1716,
+        "y": 605,
+        "w": 18,
+        "h": 15
+      },
+      "links": [
+        {
+          "url": "https://x.com/mario_bd_gtr",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/mario_bd_gtr",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/mario_bd_gtr",
+      "specialUrl": ""
+    },
+    {
+      "id": "東3-ホ34a",
+      "hall": "東3ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "音乐企划",
+      "name": "マナ",
+      "shortLabel": "東3 ホ-34a · マナ（MyGO!!!!!）",
+      "headline": "Day 2（12/30 水）東3 ホ-34a · MyGO!!!!! / 少女歌剧 / プロセカ",
+      "desc": "マナ（@manatee_iroiro）。Day 2 东 3 馆 ホ-34a（BanG Dream! MyGO!!!!! / 少女歌剧 / プロセカ 圈创作者）。",
+      "box": {
+        "x": 513,
+        "y": 433,
+        "w": 18,
+        "h": 15
+      },
+      "links": [
+        {
+          "url": "https://x.com/manatee_iroiro",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/manatee_iroiro",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/manatee_iroiro",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-D30b",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "東方Project",
+      "name": "桐生十米（王立電脳騎士団）",
+      "shortLabel": "東7 D-30b · 桐生十米",
+      "headline": "Day 2（12/30 水）東7 D-30b · 東方Project",
+      "desc": "桐生十米 / 王立電脳騎士団（@jyu_bei）。東方Project 新刊、周边 + 先到先得赠日历。",
+      "box": {
+        "x": 860,
+        "y": 345,
+        "w": 21,
+        "h": 17
+      },
+      "links": [
+        {
+          "url": "https://x.com/jyu_bei",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/jyu_bei",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/jyu_bei",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-E04a",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "東方Project",
+      "name": "東風谷アオイ",
+      "shortLabel": "東7 E-04a · 東風谷アオイ",
+      "headline": "Day 2（12/30 水）東7 E-04a · 東方Project",
+      "desc": "東風谷アオイ（@A_kotiya）。C109 Day 2 东 7 馆 E-04a 東方Project 参展。",
+      "box": {
+        "x": 820,
+        "y": 653,
+        "w": 21,
+        "h": 17
+      },
+      "links": [
+        {
+          "url": "https://x.com/A_kotiya",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/A_kotiya",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/A_kotiya",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-E19a",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "東方Project",
+      "name": "tunapo23±1（Curiosity Direct Sales）",
+      "shortLabel": "東7 E-19a · tunapo23",
+      "headline": "Day 2（12/30 水）東7 E-19a · 東方Project 技术向",
+      "desc": "tunapo23±1 / Curiosity Direct Sales（@tunapo23）。東方Project 技术向：动作捕捉现实玩东方弹幕报告本。",
+      "box": {
+        "x": 820,
+        "y": 345,
+        "w": 21,
+        "h": 17
+      },
+      "links": [
+        {
+          "url": "https://x.com/tunapo23",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/tunapo23",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/tunapo23",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-O01b",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "東方Project",
+      "name": "askey",
+      "shortLabel": "東7 O-01b · askey（东方音乐）",
+      "headline": "Day 2（12/30 水）東7 O-01b · 東方Project 音乐改编",
+      "desc": "askey（@askey_Azukibar）。東方Project 音乐：秋季例大祭新谱东方改编专辑（含 U.N.オーエン 等）。",
+      "box": {
+        "x": 820,
+        "y": 966,
+        "w": 21,
+        "h": 19
+      },
+      "links": [
+        {
+          "url": "https://x.com/askey_Azukibar",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/askey_Azukibar",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/askey_Azukibar",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-G40b",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "VOCALOID",
+      "name": "メートル毎秒（716造形学部）",
+      "shortLabel": "東7 G-40b · メートル毎秒",
+      "headline": "Day 2（12/30 水）東7 G-40b · 初音未来 / 造型",
+      "desc": "メートル毎秒 / 716造形学部（@JPNms1234）。初音未来 / VOCALOID 造型相关。",
+      "box": {
+        "x": 654,
+        "y": 568,
+        "w": 21,
+        "h": 17
+      },
+      "links": [
+        {
+          "url": "https://x.com/JPNms1234",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/JPNms1234",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/JPNms1234",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-J03a",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "音乐企划",
+      "name": "箱々症候軍",
+      "shortLabel": "東7 J-03a · 箱々症候軍",
+      "headline": "Day 2（12/30 水）東7 J-03a · 同人音乐 / Gothic Fantasy Rock",
+      "desc": "箱々症候軍（@H_B_ShowKohGun）。同人音乐 / Gothic Fantasy Rock（El'na Música）。",
+      "box": {
+        "x": 470,
+        "y": 670,
+        "w": 20,
+        "h": 17
+      },
+      "links": [
+        {
+          "url": "https://x.com/H_B_ShowKohGun",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/H_B_ShowKohGun",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/H_B_ShowKohGun",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-K24a",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "VOCALOID",
+      "name": "kenya",
+      "shortLabel": "東7 K-24a · kenya（ボカロP）",
+      "headline": "Day 2（12/30 水）東7 K-24a · VOCALOID 音乐",
+      "desc": "kenya（@kenya_xxxxx）。视觉系乐队出身ボカロP，2nd 专辑《EXE》feat. 初音未来。",
+      "box": {
+        "x": 408,
+        "y": 258,
+        "w": 21,
+        "h": 18
+      },
+      "links": [
+        {
+          "url": "https://x.com/kenya_xxxxx",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/kenya_xxxxx",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/kenya_xxxxx",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-M21a",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "VOCALOID",
+      "name": "某は猫（RE:SOUND）",
+      "shortLabel": "東7 M-21a · 某は猫",
+      "headline": "Day 2（12/30 水）東7 M-21a · VOCALOID（初音/镜音/巡音）",
+      "desc": "某は猫 / RE:SOUND（@Soregashi_NK）。VOCALOID：初音未来 / 镜音双子 / 巡音流歌主打新刊与色纸。",
+      "box": {
+        "x": 281,
+        "y": 311,
+        "w": 21,
+        "h": 17
+      },
+      "links": [
+        {
+          "url": "https://x.com/Soregashi_NK",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/Soregashi_NK",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/Soregashi_NK",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-M45b",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "VOCALOID",
+      "name": "はるさめ（Harusame Soup）",
+      "shortLabel": "東7 M-45b · はるさめ",
+      "headline": "Day 2（12/30 水）東7 M-45b · 初音未来新刊与立牌",
+      "desc": "はるさめ / Harusame Soup（@harusame_84）。初音未来：新刊、迷你绘马、可变亚克力立牌。",
+      "box": {
+        "x": 260,
+        "y": 653,
+        "w": 21,
+        "h": 17
+      },
+      "links": [
+        {
+          "url": "https://x.com/harusame_84",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/harusame_84",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/harusame_84",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-M46b",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "VOCALOID",
+      "name": "菊葉こべに",
+      "shortLabel": "東7 M-46b · 菊葉こべに",
+      "headline": "Day 2（12/30 水）東7 M-46b · 初音未来 68P 漫画与画集",
+      "desc": "菊葉こべに（@Karankoron333）。初音未来：68 页新刊漫画 + 全彩画集 + 文件夹 + 色纸。",
+      "box": {
+        "x": 260,
+        "y": 670,
+        "w": 21,
+        "h": 17
+      },
+      "links": [
+        {
+          "url": "https://x.com/Karankoron333",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/Karankoron333",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/Karankoron333",
+      "specialUrl": ""
+    },
+    {
+      "id": "東7-T10a",
+      "hall": "東7ホール",
+      "map": "east7",
+      "isDoujin": true,
+      "category": "同人软件",
+      "name": "MA²（エムエースクエア）",
+      "shortLabel": "東7 T-10a · MA²",
+      "headline": "Day 2（12/30 水）東7 T-10a · 同人软件 / 恋爱推理 ADV",
+      "desc": "MA² / エムエースクエア（@MAsquare_games）。同人软件：恋爱推理 ADV《Control》原声带《FlorilegiuM》+《AnemonE》。",
+      "box": {
+        "x": 470,
+        "y": 1061,
+        "w": 20,
+        "h": 17
+      },
+      "links": [
+        {
+          "url": "https://x.com/MAsquare_games",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/MAsquare_games",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/MAsquare_games",
+      "specialUrl": ""
+    },
+    {
+      "id": "西1-ひ32a",
+      "hall": "西1ホール",
+      "map": "west12",
+      "isDoujin": true,
+      "category": "Cosplay",
+      "name": "shino.no.me / しののめ",
+      "shortLabel": "西1 ひ-32a · しののめ",
+      "headline": "Day 2（12/30 水）西1 ひ-32a · Cosplay（NIKKE 等）",
+      "desc": "shino.no.me / しののめ（@shino_type）。Cosplay：NIKKE 灰姑娘泳装 ROM、西玛大人写真集、日历等。",
+      "box": {
+        "x": 285,
+        "y": 308,
+        "w": 25,
+        "h": 17
+      },
+      "links": [
+        {
+          "url": "https://x.com/shino_type",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/shino_type",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/shino_type",
+      "specialUrl": ""
+    },
+    {
+      "id": "東1-ス41a",
+      "hall": "東1ホール",
+      "map": "east123",
+      "isDoujin": true,
+      "category": "动画",
+      "name": "なかG（中島製本）",
+      "shortLabel": "東1 ス-41a · なかG",
+      "headline": "Day 2（12/30 水）東1 ス-41a · 迷你色纸与亚克力立牌",
+      "desc": "なかG / 中島製本（@00Enact）。Day 2 东 1 馆 ス-41a，迷你色纸与亚克力立牌。",
+      "box": {
+        "x": 1364,
+        "y": 765,
+        "w": 19,
+        "h": 15
+      },
+      "links": [
+        {
+          "url": "https://x.com/00Enact",
+          "kind": "x",
+          "label": "官方 X"
+        }
+      ],
+      "primaryUrl": "https://x.com/00Enact",
+      "primaryKind": "x",
+      "primaryLabel": "官方 X",
+      "xUrl": "https://x.com/00Enact",
       "specialUrl": ""
     }
   ]
